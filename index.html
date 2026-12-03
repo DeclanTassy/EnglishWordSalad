@@ -46,6 +46,12 @@ body{
 }
 
 /* header */
+.theme-line{
+  margin:4px 0 0;
+  font-size:12px;
+  font-weight:700;
+  color:var(--ink-soft);
+}
 .kicker{
   font-family:'Open Sans', sans-serif;
   font-size:11px;
@@ -381,6 +387,7 @@ h1{
   <div>
     <p class="kicker">Hibernia · Kids</p>
     <h1>Le saladier de mots</h1>
+    <p class="theme-line" id="themeLine"></p>
   </div>
 
   <div class="chips" id="chips"></div>
@@ -447,6 +454,23 @@ const DEFAULTS = {
 };
 
 const DEFAULTS_VERSION = 2; // bump this each time DEFAULTS is edited from the desktop copy
+
+// THEMES: extra words, kept apart from the general bank. Activated per icon through the
+// page address, e.g. .../?theme=equitation  (several: ?theme=equitation,foot).
+// Editing a theme never needs a version bump: nothing here is stored on the phone.
+const THEMES = {
+  equitation: {
+    label: 'Équitation',
+    pronoms: [],
+    adjectifs: ['gentle','brave','wild','shiny','muddy','calm','nervous','brown'],
+    verbes: ['trot','gallop','canter','groom','feed','pat','mount','lead'],
+    noms: ['horse','pony','saddle','reins','helmet','boots','stable','hay','carrot','mane','tail','hoof','field','fence','rider','brush']
+  }
+};
+
+const urlThemes = (new URLSearchParams(window.location.search).get('theme') || '')
+  .split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
+const activeThemes = urlThemes.filter((t,i)=> THEMES[t] && urlThemes.indexOf(t) === i);
 
 const STORAGE_KEY = 'word-bank-v1';
 
@@ -545,7 +569,20 @@ function renderCountBtns(){
 function poolFromActive(){
   let pool = [];
   activeCats.forEach(catKey=>{
-    (bank[catKey]||[]).forEach(w=> pool.push({ word:w, cat:catKey }));
+    const seen = new Set();
+    (bank[catKey]||[]).forEach(w=>{
+      seen.add(w.toLowerCase());
+      pool.push({ word:w, cat:catKey });
+    });
+    // theme words (from the page address) are added on top of the general words
+    activeThemes.forEach(t=>{
+      (THEMES[t][catKey]||[]).forEach(w=>{
+        if(!seen.has(w.toLowerCase())){
+          seen.add(w.toLowerCase());
+          pool.push({ word:w, cat:catKey });
+        }
+      });
+    });
   });
   return pool;
 }
@@ -707,6 +744,8 @@ async function init(){
   renderManage();
   revealEl.className = 'reveal empty';
   revealEl.textContent = 'Tape le saladier pour piocher';
+  document.getElementById('themeLine').textContent =
+    ['Général', ...activeThemes.map(t=>THEMES[t].label)].join(' + ');
   drawSub.textContent = `${poolFromActive().length} mots dans le saladier`;
 }
 
