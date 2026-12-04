@@ -466,8 +466,18 @@ const CATS = [
 ];
 
 const DEFAULTS = {
-  pronoms: ['I','you','he','she','it','we','they','this','that','my','your'],
-  adjectifs: ['happy','sad','big','small','red','blue','fast','slow','hungry','tired','funny','scared','hot','cold','new','old','beautiful','strong','tall','short'],
+  pronoms: ['I','you','he','she','it','we','they','this','that','my','your',
+    // petits mots de position
+    'above','under'],
+  adjectifs: ['happy','sad','big','small','red','blue','fast','slow','hungry','tired','funny','scared','hot','cold','new','old','beautiful','strong','tall','short',
+    // courants
+    'good','bad','nice','kind','young','angry','thirsty','easy','difficult','clean',
+    // couleurs
+    'green','yellow','black','white',
+    // opposés
+    'near','far','full','empty','naughty','spicy','sweet','open','closed','seated','standing',
+    // ordinaux
+    'first','second','third'],
   verbes: ['run','jump','eat','sleep','play','sing','dance','read','write','swim','fly','walk','talk','laugh','cry','help','love','want','like','go',
     'be','have','do','say','make','take','come','see','know','get','give','find','think','tell','become','show','leave','feel','put',
     'look','use','work','call','try','ask','need','start','live','watch',
@@ -488,10 +498,24 @@ const DEFAULTS = {
     // école
     'coloring pencils','notebook','pencil','school bag','pen','blackboard','whiteboard','eraser','ruler','student','lesson','desk',
     // technologie
-    'video game','camera','screen','television','computer','telephone']
+    'video game','camera','screen','television','computer','telephone',
+    // famille / personnes
+    'mom','dad','girl','boy',
+    // météo
+    'rain','cloud','snow',
+    // goût
+    'salt',
+    // moments de la journée
+    'day','night','morning','afternoon','evening',
+    // repas
+    'breakfast','lunch','snack','dinner',
+    // jours
+    'Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday',
+    // mois
+    'January','February','March','April','May','June','July','August','September','October','November','December']
 };
 
-const DEFAULTS_VERSION = 3; // bump this each time DEFAULTS is edited from the desktop copy
+const DEFAULTS_VERSION = 4; // bump this each time DEFAULTS is edited from the desktop copy
 
 // THEMES: extra words, kept apart from the general bank. Activated per icon through the
 // page address, e.g. .../?theme=equitation  (several: ?theme=equitation,foot).
