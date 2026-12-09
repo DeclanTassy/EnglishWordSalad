@@ -540,6 +540,7 @@ let bank = null;
 let activeCats = new Set(CATS.map(c=>c.key));
 let drawCount = 1;
 let lastDraw = [];
+const drawnWords = new Set(); // words already drawn this session (memory only: a reload resets it)
 let history = [];
 
 const chipsEl = document.getElementById('chips');
@@ -657,10 +658,15 @@ function draw(){
     return;
   }
 
-  // avoid repeating the exact previous draw's words if pool is large enough
-  const lastWords = new Set(lastDraw.map(t=>t.word));
-  let filteredPool = pool.filter(p => !lastWords.has(p.word));
-  if(filteredPool.length < drawCount) filteredPool = pool;
+  // a word drawn during this session never comes back until "Nouveau départ" or a page reload
+  const filteredPool = pool.filter(p => !drawnWords.has(p.word.toLowerCase()));
+  if(filteredPool.length === 0){
+    revealEl.className = 'reveal empty';
+    revealEl.textContent = 'Le saladier est vide ! Tape « Nouveau départ » pour le remplir.';
+    document.getElementById('clearBtn').style.visibility = 'visible';
+    drawSub.textContent = `0 mot restant sur ${pool.length}`;
+    return;
+  }
 
   const picked = [];
   const used = new Set();
@@ -676,6 +682,8 @@ function draw(){
   }
 
   lastDraw = picked;
+  picked.forEach(p=> drawnWords.add(p.word.toLowerCase()));
+  const remaining = filteredPool.length - picked.length;
 
   const bowlSvg = document.getElementById('bowlSvg');
   bowlSvg.classList.remove('shaking');
@@ -697,7 +705,7 @@ function draw(){
   revealEl.appendChild(wrap);
   document.getElementById('clearBtn').style.visibility = 'visible';
 
-  drawSub.textContent = `${n} mot${n>1?'s':''} tiré${n>1?'s':''} · ${pool.length} dans le saladier`;
+  drawSub.textContent = `${n} mot${n>1?'s':''} tiré${n>1?'s':''} · ${remaining} restant${remaining>1?'s':''} dans le saladier`;
 
   history.unshift(picked.map(p=>p.word).join(' + '));
   history = history.slice(0, 8);
@@ -795,6 +803,7 @@ document.getElementById('bowlBtn').addEventListener('click', draw);
 
 function clearDraw(){
   lastDraw = [];
+  drawnWords.clear();
   history = [];
   renderHistory();
   revealEl.className = 'reveal empty';
