@@ -39,7 +39,7 @@ body{
 .app{
   max-width:480px;
   margin:0 auto;
-  padding:20px 16px 40px;
+  padding:max(env(safe-area-inset-top), 44px) 16px calc(40px + env(safe-area-inset-bottom));
   display:flex;
   flex-direction:column;
   gap:18px;
