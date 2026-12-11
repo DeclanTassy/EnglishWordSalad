@@ -697,8 +697,7 @@ function draw(){
     const tile = document.createElement('div');
     tile.className = 'tile';
     tile.dataset.cat = p.cat;
-    const label = CATS.find(c=>c.key===p.cat)?.label || '';
-    tile.innerHTML = `<span>${p.word}</span><small>${label}</small>`;
+    tile.innerHTML = `<span>${p.word}</span>`;
     wrap.appendChild(tile);
   });
   revealEl.innerHTML = '';
