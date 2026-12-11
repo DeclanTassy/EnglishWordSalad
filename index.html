@@ -20,6 +20,7 @@
   --amber:#D99A08;
   --plum:#7A5980;
   --navy-tint:#3A4A73;
+  --teal:#2F7F86;
   --white:#FFFFFF;
   --line: rgba(18,31,58,0.12);
   --radius: 18px;
@@ -114,6 +115,7 @@ h1{
 .chip[data-cat="adjectifs"][data-active="true"]{ background:var(--amber); }
 .chip[data-cat="verbes"][data-active="true"]{ background:var(--green); }
 .chip[data-cat="noms"][data-active="true"]{ background:var(--plum); }
+.chip[data-cat="divers"][data-active="true"]{ background:var(--teal); }
 .chip:focus-visible{ outline:3px solid var(--ink); outline-offset:2px; }
 
 /* count selector */
@@ -202,6 +204,7 @@ h1{
 .tile[data-cat="adjectifs"]{ background:var(--amber); }
 .tile[data-cat="verbes"]{ background:var(--green); }
 .tile[data-cat="noms"]{ background:var(--plum); }
+.tile[data-cat="divers"]{ background:var(--teal); }
 
 @keyframes pop{
   0%{ transform:scale(.6); opacity:0; }
@@ -462,63 +465,30 @@ h1{
 <script>
 const CATS = [
   { key:'pronoms', label:'Pronoms' },
-  { key:'adjectifs', label:'Adjectifs' },
   { key:'verbes', label:'Verbes' },
-  { key:'noms', label:'Noms communs' }
+  { key:'noms', label:'Noms' },
+  { key:'adjectifs', label:'Adjectifs' },
+  { key:'divers', label:'Divers' }
 ];
 
-const DEFAULTS = {
-  pronoms: ['I','you','he','she','it','we','they','this','that','my','your',
-    // petits mots de position
-    'above','under'],
-  adjectifs: ['happy','sad','big','small','red','blue','fast','slow','hungry','tired','funny','scared','hot','cold','new','old','beautiful','strong','tall','short',
-    // courants
-    'good','bad','nice','kind','young','angry','thirsty','easy','difficult','clean',
-    // couleurs
-    'green','yellow','black','white',
-    // opposés
-    'near','far','full','empty','naughty','spicy','sweet','open','closed','seated','standing',
-    // ordinaux
-    'first','second','third'],
-  verbes: ['run','jump','eat','sleep','play','sing','dance','read','write','swim','fly','walk','talk','laugh','cry','help','love','want','like','go',
-    'be','have','do','say','make','take','come','see','know','get','give','find','think','tell','become','show','leave','feel','put',
-    'look','use','work','call','try','ask','need','start','live','watch',
-    'drink','buy','win','fall','ride','wear','draw'],
-  noms: ['dog','cat','house','ball','car','book','tree','sun','moon','star','friend','family','school','teacher','food','water','apple','banana','chair','table',
-    // CARTATOTO — lieux / ville
-    'sign','subway','traffic light','street','shop','people',
-    // vêtements
-    'socks','shoes','scarf','pants','umbrella','pullover','shirt','skirt','dress','glasses','swimsuit','coat',
-    // nourriture
-    'cereals','cheese','meat','ice cream','butter','coffee','chocolate','milk','bread','cake','pancakes','sugar','tea','candy','jam',
-    // table / cuisine
-    'napkin','spoon','fork','bowl','knife','cup','pan','pot','microwave','dish','fridge','glass','plate','kitchen','bottle','dishwasher',
-    // salle de bains
-    'make-up','soap','comb','bathtub','hairbrush','shower','bathroom','towel','bathrobe','shampoo','mirror','toothbrush','toothpaste','shower gel',
-    // transports
-    'bus','airplane','boat','truck','train','bike','motorbike','scooter',
-    // école
-    'coloring pencils','notebook','pencil','school bag','pen','blackboard','whiteboard','eraser','ruler','student','lesson','desk',
-    // technologie
-    'video game','camera','screen','television','computer','telephone',
-    // famille / personnes
-    'mom','dad','girl','boy',
-    // météo
-    'rain','cloud','snow',
-    // goût
-    'salt',
-    // moments de la journée
-    'day','night','morning','afternoon','evening',
-    // repas
-    'breakfast','lunch','snack','dinner',
-    // jours
-    'Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday',
-    // mois
-    'January','February','March','April','May','June','July','August','September','October','November','December']
-};
-
-const FAMILIES = {"i":"Personnels sujets","you":"Personnels sujets","he":"Personnels sujets","she":"Personnels sujets","it":"Personnels sujets","we":"Personnels sujets","they":"Personnels sujets","this":"Démonstratifs","that":"Démonstratifs","my":"Possessifs","your":"Possessifs","above":"Position / lieu","under":"Position / lieu","happy":"Émotions / états","sad":"Émotions / états","big":"Taille / dimension","small":"Taille / dimension","red":"Couleurs","blue":"Couleurs","fast":"Opposés usuels","slow":"Opposés usuels","hungry":"Émotions / états","tired":"Émotions / états","funny":"Émotions / états","scared":"Émotions / états","hot":"Température / goût","cold":"Température / goût","new":"Opposés usuels","old":"Opposés usuels","beautiful":"Qualités","strong":"Qualités","tall":"Taille / dimension","short":"Taille / dimension","good":"Qualités","bad":"Qualités","nice":"Qualités","kind":"Qualités","young":"Qualités","angry":"Émotions / états","thirsty":"Émotions / états","easy":"Opposés usuels","difficult":"Opposés usuels","clean":"Qualités","green":"Couleurs","yellow":"Couleurs","black":"Couleurs","white":"Couleurs","near":"Opposés usuels","far":"Opposés usuels","full":"Taille / dimension","empty":"Taille / dimension","naughty":"Qualités","spicy":"Température / goût","sweet":"Température / goût","open":"Opposés usuels","closed":"Opposés usuels","seated":"Position","standing":"Position","first":"Ordre","second":"Ordre","third":"Ordre","run":"Mouvement","jump":"Mouvement","eat":"Vie quotidienne","sleep":"Vie quotidienne","play":"Loisirs / créatif","sing":"Loisirs / créatif","dance":"Loisirs / créatif","read":"Loisirs / créatif","write":"Loisirs / créatif","swim":"Mouvement","fly":"Mouvement","walk":"Mouvement","talk":"Communication / social","laugh":"Communication / social","cry":"Communication / social","help":"Communication / social","love":"Désir / sentiment","want":"Désir / sentiment","like":"Désir / sentiment","go":"Verbes essentiels","be":"Verbes essentiels","have":"Verbes essentiels","do":"Verbes essentiels","say":"Verbes essentiels","make":"Verbes essentiels","take":"Verbes essentiels","come":"Mouvement","see":"Perception / pensée","know":"Perception / pensée","get":"Verbes essentiels","give":"Verbes essentiels","find":"Perception / pensée","think":"Perception / pensée","tell":"Verbes essentiels","become":"Désir / sentiment","show":"Communication / social","leave":"Mouvement","feel":"Perception / pensée","put":"Verbes essentiels","look":"Perception / pensée","use":"Vie quotidienne","work":"Vie quotidienne","call":"Communication / social","try":"Vie quotidienne","ask":"Communication / social","need":"Désir / sentiment","start":"Vie quotidienne","live":"Vie quotidienne","watch":"Perception / pensée","drink":"Vie quotidienne","buy":"Vie quotidienne","win":"Loisirs / créatif","fall":"Mouvement","ride":"Mouvement","wear":"Vie quotidienne","draw":"Loisirs / créatif","dog":"Animaux","cat":"Animaux","house":"Maison / objets","ball":"Maison / objets","car":"Maison / objets","book":"Maison / objets","tree":"Nature","sun":"Nature","moon":"Nature","star":"Nature","friend":"Famille / personnes","family":"Famille / personnes","school":"École","teacher":"École","food":"Nourriture","water":"Nourriture","apple":"Nourriture","banana":"Nourriture","chair":"Maison / objets","table":"Maison / objets","sign":"Ville","subway":"Ville","traffic light":"Ville","street":"Ville","shop":"Ville","people":"Famille / personnes","socks":"Vêtements","shoes":"Vêtements","scarf":"Vêtements","pants":"Vêtements","umbrella":"Vêtements","pullover":"Vêtements","shirt":"Vêtements","skirt":"Vêtements","dress":"Vêtements","glasses":"Vêtements","swimsuit":"Vêtements","coat":"Vêtements","cereals":"Repas / aliments","cheese":"Repas / aliments","meat":"Repas / aliments","ice cream":"Repas / aliments","butter":"Repas / aliments","coffee":"Repas / aliments","chocolate":"Repas / aliments","milk":"Repas / aliments","bread":"Repas / aliments","cake":"Repas / aliments","pancakes":"Repas / aliments","sugar":"Repas / aliments","tea":"Repas / aliments","candy":"Repas / aliments","jam":"Repas / aliments","napkin":"Cuisine","spoon":"Cuisine","fork":"Cuisine","bowl":"Cuisine","knife":"Cuisine","cup":"Cuisine","pan":"Cuisine","pot":"Cuisine","microwave":"Cuisine","dish":"Cuisine","fridge":"Cuisine","glass":"Cuisine","plate":"Cuisine","kitchen":"Cuisine","bottle":"Cuisine","dishwasher":"Cuisine","make-up":"Salle de bain","soap":"Salle de bain","comb":"Salle de bain","bathtub":"Salle de bain","hairbrush":"Salle de bain","shower":"Salle de bain","bathroom":"Salle de bain","towel":"Salle de bain","bathrobe":"Salle de bain","shampoo":"Salle de bain","mirror":"Salle de bain","toothbrush":"Salle de bain","toothpaste":"Salle de bain","shower gel":"Salle de bain","bus":"Transports","airplane":"Transports","boat":"Transports","truck":"Transports","train":"Transports","bike":"Transports","motorbike":"Transports","scooter":"Transports","coloring pencils":"École","notebook":"École","pencil":"École","school bag":"École","pen":"École","blackboard":"École","whiteboard":"École","eraser":"École","ruler":"École","student":"École","lesson":"École","desk":"École","video game":"Technologie","camera":"Technologie","screen":"Technologie","television":"Technologie","computer":"Technologie","telephone":"Technologie","mom":"Famille / personnes","dad":"Famille / personnes","girl":"Famille / personnes","boy":"Famille / personnes","rain":"Météo","cloud":"Météo","snow":"Météo","salt":"Repas / aliments","day":"Moments de la journée","night":"Moments de la journée","morning":"Moments de la journée","afternoon":"Moments de la journée","evening":"Moments de la journée","breakfast":"Repas du jour","lunch":"Repas du jour","snack":"Repas du jour","dinner":"Repas du jour","monday":"Jours","tuesday":"Jours","wednesday":"Jours","thursday":"Jours","friday":"Jours","saturday":"Jours","sunday":"Jours","january":"Mois","february":"Mois","march":"Mois","april":"Mois","may":"Mois","june":"Mois","july":"Mois","august":"Mois","september":"Mois","october":"Mois","november":"Mois","december":"Mois","gentle":"Caractère / aspect","brave":"Caractère / aspect","wild":"Caractère / aspect","shiny":"Caractère / aspect","muddy":"Caractère / aspect","calm":"Caractère / aspect","nervous":"Caractère / aspect","brown":"Caractère / aspect","dirty":"Caractère / aspect","trot":"Gestes du cavalier","gallop":"Gestes du cavalier","canter":"Gestes du cavalier","groom":"Gestes du cavalier","feed":"Gestes du cavalier","pat":"Gestes du cavalier","mount":"Gestes du cavalier","lead":"Gestes du cavalier","stop":"Gestes du cavalier","turn":"Gestes du cavalier","brush":"Gestes du cavalier","horse":"Équipement / lieu / animal","pony":"Équipement / lieu / animal","saddle":"Équipement / lieu / animal","reins":"Équipement / lieu / animal","helmet":"Équipement / lieu / animal","boots":"Équipement / lieu / animal","stable":"Équipement / lieu / animal","hay":"Équipement / lieu / animal","carrot":"Équipement / lieu / animal","mane":"Équipement / lieu / animal","tail":"Équipement / lieu / animal","hoof":"Équipement / lieu / animal","field":"Équipement / lieu / animal","fence":"Équipement / lieu / animal","rider":"Équipement / lieu / animal","jockey":"Équipement / lieu / animal","horseshoe":"Équipement / lieu / animal","bridle":"Équipement / lieu / animal","trophy":"Équipement / lieu / animal","ribbon":"Équipement / lieu / animal","arena":"Équipement / lieu / animal","trainer":"Équipement / lieu / animal","behind":"Position / lieu","next to":"Position / lieu","over":"Position / lieu","proud":"Sentiments / état","lucky":"Sentiments / état","disappointed":"Sentiments / état","kick":"Gestes de jeu","shoot":"Gestes de jeu","score":"Gestes de jeu","pass":"Gestes de jeu","lose":"Gestes de jeu","dribble":"Gestes de jeu","save":"Gestes de jeu","tackle":"Gestes de jeu","cheer":"Gestes de jeu","celebrate":"Gestes de jeu","goal":"Jeu / équipement / lieu","goalkeeper":"Jeu / équipement / lieu","player":"Jeu / équipement / lieu","team":"Jeu / équipement / lieu","match":"Jeu / équipement / lieu","referee":"Jeu / équipement / lieu","whistle":"Jeu / équipement / lieu","pitch":"Jeu / équipement / lieu","net":"Jeu / équipement / lieu","stadium":"Jeu / équipement / lieu","fan":"Jeu / équipement / lieu","coach":"Jeu / équipement / lieu","captain":"Jeu / équipement / lieu","medal":"Jeu / équipement / lieu","penalty":"Jeu / équipement / lieu","corner":"Jeu / équipement / lieu","football":"Jeu / équipement / lieu","goal kick":"Jeu / équipement / lieu","flag":"Jeu / équipement / lieu","jersey":"Jeu / équipement / lieu","supporter":"Jeu / équipement / lieu","half-time":"Jeu / équipement / lieu","red card":"Jeu / équipement / lieu","yellow card":"Jeu / équipement / lieu","training":"Jeu / équipement / lieu","against":"Position / lieu","in front of":"Position / lieu","between":"Position / lieu","graceful":"Qualité du mouvement","light":"Qualité du mouvement","elegant":"Qualité du mouvement","spin":"Mouvements","twirl":"Mouvements","stretch":"Mouvements","move":"Mouvements","bend":"Mouvements","practice":"Mouvements","perform":"Mouvements","clap":"Mouvements","listen":"Mouvements","smile":"Mouvements","dancer":"Spectacle / équipement","ballet":"Spectacle / équipement","music":"Spectacle / équipement","song":"Spectacle / équipement","stage":"Spectacle / équipement","costume":"Spectacle / équipement","tutu":"Spectacle / équipement","step":"Spectacle / équipement","rhythm":"Spectacle / équipement","partner":"Spectacle / équipement","performance":"Spectacle / équipement","ballerina":"Spectacle / équipement","class":"Spectacle / équipement","audience":"Spectacle / équipement","together":"Liaison","alone":"Liaison","around":"Position / lieu"};
-const DEFAULTS_VERSION = 4; // bump this each time DEFAULTS is edited from the desktop copy
+// WORDS_RAW: word|nature|level|family|mode|decision, one entry per "~". Source: the validation
+// spreadsheet (tab Général). level 1 = essential (drawn most often), 3 = rare.
+const WORDS_RAW = "he|Pronom|1|Pronoms||Garder~I|Pronom|1|Pronoms||Garder~it|Pronom|1|Pronoms||Garder~she|Pronom|1|Pronoms||Garder~they|Pronom|1|Pronoms||Garder~we|Pronom|1|Pronoms||Garder~you|Pronom|1|Pronoms||Garder~that|Pronom|2|Pronoms||Garder~this|Pronom|2|Pronoms||Garder~her|Pronom|2|Pronoms||Garder~him|Pronom|2|Pronoms||Garder~his|Pronom|2|Pronoms||Garder~our|Pronom|2|Pronoms||Garder~their|Pronom|2|Pronoms||Garder~them|Pronom|2|Pronoms||Garder~us|Pronom|2|Pronoms||Garder~what|Divers|2|Dialogue||Garder~who|Divers|2|Dialogue||Garder~my|Pronom|2|Pronoms||Garder~your|Pronom|2|Pronoms||Garder~like|Verbe|1|Esprit||Garder~love|Verbe|1|Esprit||Garder~want|Verbe|1|Esprit||Garder~play|Verbe|1|Loisirs||Garder~come|Verbe|1|Mouvement||Garder~jump|Verbe|1|Mouvement||Garder~run|Verbe|1|Mouvement||Garder~see|Verbe|1|Sens||Garder~be|Verbe|1|Essentiels||Garder~do|Verbe|1|Essentiels||Garder~go|Verbe|1|Essentiels||Garder~have|Verbe|1|Essentiels||Garder~make|Verbe|1|Essentiels||Garder~take|Verbe|1|Essentiels||Garder~eat|Verbe|1|Quotidien||Garder~close|Verbe|2|Quotidien||Garder~open|Verbe|2|Quotidien||Garder~ask|Verbe|2|Communication||Garder~call|Verbe|3|Communication||Garder~cry|Verbe|3|Communication||Garder~help|Verbe|1|Communication||Garder~laugh|Verbe|3|Communication||Garder~talk|Verbe|3|Communication||Garder~build|Verbe|3|Loisirs||Garder~cut|Verbe|3|Loisirs||Garder~paint|Verbe|3|Loisirs||Garder~need|Verbe|2|Esprit||Garder~dance|Verbe|2|Loisirs||Garder~read|Verbe|2|Loisirs||Garder~sing|Verbe|2|Loisirs||Garder~write|Verbe|2|Loisirs||Garder~catch|Verbe|3|Mouvement||Garder~climb|Verbe|3|Mouvement||Garder~fly|Verbe|3|Mouvement||Garder~hide|Verbe|3|Mouvement||Garder~leave|Verbe|2|Mouvement||Garder~pull|Verbe|2|Mouvement||Garder~push|Verbe|2|Mouvement||Garder~sit|Verbe|3|Mouvement||Garder~stand|Verbe|3|Mouvement||Garder~swim|Verbe|2|Mouvement||Garder~throw|Verbe|3|Mouvement||Garder~walk|Verbe|3|Mouvement||Garder~choose|Verbe|2|Esprit||Garder~forget|Verbe|3|Esprit||Garder~remember|Verbe|3|Esprit||Garder~feel|Verbe|2|Sens||Garder~find|Verbe|2|Esprit||Garder~hear|Verbe|2|Sens||Garder~know|Verbe|2|Esprit||Garder~listen|Verbe|2|Sens||Garder~look|Verbe|2|Sens||Garder~smell|Verbe|3|Sens||Garder~think|Verbe|2|Esprit||Garder~watch|Verbe|3|Sens||Garder~share|Verbe|3|Communication||Garder~get|Verbe|2|Essentiels||Garder~give|Verbe|2|Essentiels||Garder~put|Verbe|2|Essentiels||Garder~say|Verbe|2|Essentiels||Garder~tell|Verbe|2|Essentiels||Garder~buy|Verbe|3|Quotidien||Garder~cook|Verbe|3|Quotidien||Garder~drink|Verbe|2|Quotidien||Garder~live|Verbe|2|Quotidien||Garder~sleep|Verbe|2|Quotidien||Garder~start|Verbe|2|Quotidien||Garder~try|Verbe|2|Quotidien||Garder~use|Verbe|2|Quotidien||Garder~wait|Verbe|2|Quotidien||Garder~wash|Verbe|2|Quotidien||Garder~work|Verbe|2|Quotidien||Garder~learn|Verbe|2|École||Garder~teach|Verbe|3|École||Garder~hug|Verbe|3|Esprit||Garder~smile|Verbe|3|Esprit||Garder~show|Verbe|3|Communication||Garder~become|Verbe|3|Esprit||Garder~draw|Verbe|3|Loisirs||Garder~win|Verbe|2|Loisirs||Garder~fall|Verbe|3|Mouvement||Garder~ride|Verbe|3|Mouvement||Garder~wear|Verbe|3|Quotidien||Garder~cat|Nom commun|1|Animaux||Garder~dog|Nom commun|1|Animaux||Garder~boy|Nom commun|1|Personnes||Garder~dad|Nom commun|1|Personnes||Garder~family|Nom commun|1|Personnes||Garder~friend|Nom commun|1|Personnes||Garder~girl|Nom commun|1|Personnes||Garder~mom|Nom commun|1|Personnes||Garder~ball|Nom commun|1|Maison||Garder~book|Nom commun|1|Maison||Garder~car|Nom commun|1|Transports||Garder~house|Nom commun|1|Maison||Garder~sun|Nom commun|1|Nature||Garder~tree|Nom commun|1|Nature||Garder~apple|Nom commun|1|Nourriture||Garder~food|Nom commun|1|Nourriture||Garder~water|Nom commun|1|Nourriture||Garder~school|Nom commun|1|École||Garder~teacher|Nom commun|1|École||Garder~arm|Nom commun|2|Corps||Garder~eye|Nom commun|2|Corps||Garder~foot|Nom commun|2|Corps||Garder~hair|Nom commun|2|Corps||Garder~hand|Nom commun|2|Corps||Garder~head|Nom commun|2|Corps||Garder~leg|Nom commun|2|Corps||Garder~mouth|Nom commun|2|Corps||Garder~nose|Nom commun|2|Corps||Garder~baby|Nom commun|2|Personnes||Garder~brother|Nom commun|2|Personnes||Garder~man|Nom commun|2|Personnes||Garder~people|Nom commun|2|Personnes||Garder~sister|Nom commun|2|Personnes||Garder~woman|Nom commun|2|Personnes||Garder~Friday|Nom commun|2|Calendrier||Garder~Monday|Nom commun|2|Calendrier||Garder~Saturday|Nom commun|2|Calendrier||Garder~Sunday|Nom commun|2|Calendrier||Garder~Thursday|Nom commun|2|Calendrier||Garder~Tuesday|Nom commun|2|Calendrier||Garder~Wednesday|Nom commun|2|Calendrier||Garder~bag|Nom commun|2|Maison||Garder~bed|Nom commun|2|Maison||Garder~box|Nom commun|2|Maison||Garder~chair|Nom commun|2|Maison||Garder~door|Nom commun|2|Maison||Garder~key|Nom commun|3|Maison||Garder~table|Nom commun|2|Maison||Garder~toy|Nom commun|2|Maison||Garder~window|Nom commun|3|Maison||Garder~afternoon|Nom commun|2|Calendrier||Garder~day|Nom commun|2|Calendrier||Garder~evening|Nom commun|2|Calendrier||Garder~morning|Nom commun|2|Calendrier||Garder~night|Nom commun|2|Calendrier||Garder~cloud|Nom commun|2|Météo||Garder~rain|Nom commun|2|Météo||Garder~snow|Nom commun|2|Météo||Garder~wind|Nom commun|2|Météo||Garder~beach|Nom commun|3|Nature||Garder~flower|Nom commun|3|Nature||Garder~moon|Nom commun|3|Nature||Garder~mountain|Nom commun|3|Nature||Garder~river|Nom commun|3|Nature||Garder~sea|Nom commun|3|Nature||Garder~sky|Nom commun|3|Nature||Garder~star|Nom commun|3|Nature||Garder~banana|Nom commun|2|Nourriture||Garder~map|Nom commun|3|Maison||Garder~money|Nom commun|3|Maison||Garder~bread|Nom commun|3|Nourriture||Garder~butter|Nom commun|3|Nourriture||Garder~cake|Nom commun|2|Nourriture||Garder~candy|Nom commun|2|Nourriture||Garder~cereals|Nom commun|2|Nourriture||Garder~cheese|Nom commun|2|Nourriture||Garder~chocolate|Nom commun|2|Nourriture||Garder~coffee|Nom commun|2|Nourriture||Garder~ice cream|Nom commun|2|Nourriture||Garder~jam|Nom commun|2|Nourriture||Garder~meat|Nom commun|2|Nourriture||Garder~milk|Nom commun|2|Nourriture||Garder~pancakes|Nom commun|2|Nourriture||Garder~salt|Nom commun|2|Nourriture||Garder~sugar|Nom commun|2|Nourriture||Garder~tea|Nom commun|2|Nourriture||Garder~breakfast|Nom commun|2|Nourriture||Garder~dinner|Nom commun|2|Nourriture||Garder~lunch|Nom commun|2|Nourriture||Garder~snack|Nom commun|2|Nourriture||Garder~autumn|Nom commun|2|Calendrier||Garder~spring|Nom commun|2|Calendrier||Garder~summer|Nom commun|2|Calendrier||Garder~winter|Nom commun|2|Calendrier||Garder~camera|Nom commun|3|Maison||Garder~computer|Nom commun|3|Maison||Garder~screen|Nom commun|3|Maison||Garder~telephone|Nom commun|2|Maison||Garder~television|Nom commun|3|Maison||Garder~video game|Nom commun|3|Maison||Garder~month|Nom commun|3|Calendrier||Garder~time|Nom commun|3|Calendrier||Garder~week|Nom commun|3|Calendrier||Garder~year|Nom commun|3|Calendrier||Garder~airplane|Nom commun|2|Transports||Garder~bike|Nom commun|2|Transports||Garder~boat|Nom commun|2|Transports||Garder~bus|Nom commun|2|Transports||Garder~motorbike|Nom commun|2|Transports||Garder~scooter|Nom commun|2|Transports||Garder~train|Nom commun|2|Transports||Garder~truck|Nom commun|2|Transports||Garder~bridge|Nom commun|3|Ville||Garder~city|Nom commun|2|Ville||Garder~park|Nom commun|2|Ville||Garder~road|Nom commun|2|Ville||Garder~shop|Nom commun|2|Ville||Garder~sign|Nom commun|3|Ville||Garder~street|Nom commun|2|Ville||Garder~subway|Nom commun|2|Ville||Garder~traffic light|Nom commun|3|Ville||Garder~passport|Nom commun|2|Transports||Garder~suitcase|Nom commun|2|Transports||Garder~coat|Nom commun|2|Vêtements||Garder~dress|Nom commun|2|Vêtements||Garder~glasses|Nom commun|2|Vêtements||Garder~pants|Nom commun|2|Vêtements||Garder~pullover|Nom commun|2|Vêtements||Garder~scarf|Nom commun|3|Vêtements||Garder~shirt|Nom commun|2|Vêtements||Garder~shoes|Nom commun|2|Vêtements||Garder~skirt|Nom commun|3|Vêtements||Garder~socks|Nom commun|2|Vêtements||Garder~swimsuit|Nom commun|3|Vêtements||Garder~umbrella|Nom commun|2|Vêtements||Garder~blackboard|Nom commun|2|École||Garder~coloring pencils|Nom commun|2|École||Garder~desk|Nom commun|2|École||Garder~eraser|Nom commun|2|École||Garder~lesson|Nom commun|2|École||Garder~notebook|Nom commun|2|École||Garder~pen|Nom commun|2|École||Garder~pencil|Nom commun|2|École||Garder~ruler|Nom commun|2|École||Garder~school bag|Nom commun|2|École||Garder~student|Nom commun|2|École||Garder~whiteboard|Nom commun|2|École||Garder~bottle|Nom commun|3|Cuisine||Garder~bowl|Nom commun|3|Cuisine||Garder~cup|Nom commun|3|Cuisine||Garder~dish|Nom commun|3|Cuisine||Garder~dishwasher|Nom commun|3|Cuisine||Garder~fork|Nom commun|2|Cuisine||Garder~fridge|Nom commun|3|Cuisine||Garder~glass|Nom commun|2|Cuisine||Garder~kitchen|Nom commun|2|Cuisine||Garder~knife|Nom commun|2|Cuisine||Garder~microwave|Nom commun|3|Cuisine||Garder~napkin|Nom commun|3|Cuisine||Garder~pan|Nom commun|3|Cuisine||Garder~plate|Nom commun|2|Cuisine||Garder~pot|Nom commun|3|Cuisine||Garder~spoon|Nom commun|2|Cuisine||Garder~April|Nom commun|2|Calendrier||Garder~August|Nom commun|2|Calendrier||Garder~December|Nom commun|2|Calendrier||Garder~February|Nom commun|2|Calendrier||Garder~January|Nom commun|2|Calendrier||Garder~July|Nom commun|2|Calendrier||Garder~June|Nom commun|2|Calendrier||Garder~March|Nom commun|2|Calendrier||Garder~May|Nom commun|2|Calendrier||Garder~November|Nom commun|2|Calendrier||Garder~October|Nom commun|2|Calendrier||Garder~September|Nom commun|2|Calendrier||Garder~bathrobe|Nom commun|3|Salle de bain||Garder~bathroom|Nom commun|2|Salle de bain||Garder~bathtub|Nom commun|3|Salle de bain||Garder~comb|Nom commun|3|Salle de bain||Garder~hairbrush|Nom commun|3|Salle de bain||Garder~make-up|Nom commun|3|Salle de bain||Garder~mirror|Nom commun|3|Salle de bain||Garder~shampoo|Nom commun|3|Salle de bain||Garder~shower|Nom commun|2|Salle de bain||Garder~shower gel|Nom commun|3|Salle de bain||Garder~soap|Nom commun|3|Salle de bain||Garder~toothbrush|Nom commun|2|Salle de bain||Garder~toothpaste|Nom commun|2|Salle de bain||Garder~towel|Nom commun|3|Salle de bain||Garder~black|Adjectif|1|Couleurs||Garder~blue|Adjectif|1|Couleurs||Garder~green|Adjectif|1|Couleurs||Garder~red|Adjectif|1|Couleurs||Garder~white|Adjectif|1|Couleurs||Garder~yellow|Adjectif|1|Couleurs||Garder~fast|Adjectif|1|Vitesse||Garder~new|Adjectif|1|Âge||Garder~old|Adjectif|1|Âge||Garder~slow|Adjectif|1|Vitesse||Garder~bad|Adjectif|1|Qualités||Garder~good|Adjectif|1|Qualités||Garder~big|Adjectif|1|Taille||Garder~small|Adjectif|1|Taille||Garder~cold|Adjectif|1|Sensations||Garder~hot|Adjectif|1|Sensations||Garder~happy|Adjectif|1|Émotions||Garder~sad|Adjectif|1|Émotions||Garder~cloudy|Adjectif|2|Météo||Garder~rainy|Adjectif|2|Météo||Garder~sunny|Adjectif|2|Météo||Garder~windy|Adjectif|2|Météo||Garder~closed|Adjectif|2|État||Garder~easy|Adjectif|2|État||Garder~open|Adjectif|2|État||Garder~first|Adjectif|2|Ordre||Garder~second|Adjectif|2|Ordre||Garder~third|Adjectif|2|Ordre||Garder~beautiful|Adjectif|2|Qualités||Garder~clean|Adjectif|2|Qualités||Garder~dark|Adjectif|2|Qualités||Garder~dirty|Adjectif|2|Qualités||Garder~kind|Adjectif|2|Qualités||Garder~loud|Adjectif|2|Qualités||Garder~nice|Adjectif|2|Qualités||Garder~poor|Adjectif|2|Qualités||Garder~quiet|Adjectif|2|Qualités||Garder~rich|Adjectif|2|Qualités||Garder~strong|Adjectif|2|Qualités||Garder~young|Adjectif|2|Âge||Garder~empty|Adjectif|2|Taille||Garder~full|Adjectif|2|Taille||Garder~heavy|Adjectif|2|Taille||Garder~light|Adjectif|2|Taille||Garder~long|Adjectif|2|Taille||Garder~short|Adjectif|2|Taille||Garder~tall|Adjectif|2|Taille||Garder~dry|Adjectif|2|Sensations||Garder~sweet|Adjectif|2|Sensations||Garder~wet|Adjectif|2|Sensations||Garder~angry|Adjectif|2|Émotions||Garder~funny|Adjectif|2|Émotions||Garder~hungry|Adjectif|2|Émotions||Garder~scared|Adjectif|2|Émotions||Garder~tired|Adjectif|2|Émotions||Garder~difficult|Adjectif|3|État||Garder~far|Adjectif|3|État||Garder~near|Adjectif|3|État||Garder~seated|Adjectif|3|État||Garder~standing|Adjectif|3|État||Garder~naughty|Adjectif|3|Qualités||Garder~spicy|Adjectif|3|Sensations||Garder~thirsty|Adjectif|3|Émotions||Garder~always|Divers|3|Degré|Multi avec un verbe seulement|Garder~never|Divers|3|Degré|Multi avec un verbe seulement|Garder~often|Divers|3|Degré|Multi avec un verbe seulement|Garder~too|Divers|3|Degré|Multi avec un verbe ou un adjectif|Garder~very|Divers|2|Degré|Multi avec un adjectif seulement|Garder~and|Divers|1|Liaison|Multi seulement|Garder~because|Divers|2|Liaison|Multi seulement|Garder~but|Divers|2|Liaison|Multi seulement|Garder~with|Divers|2|Liaison|Multi seulement|Garder~without|Divers|2|Liaison|Multi seulement|Garder~here|Divers|2|Lieu|Multi seulement|Garder~there|Divers|2|Lieu|Multi seulement|Garder~not|Divers|2|Liaison|Multi avec un verbe ou un adjectif|Garder~above|Divers|2|Lieu|Multi seulement|Garder~behind|Divers|2|Lieu|Multi seulement|Garder~between|Divers|2|Lieu|Multi seulement|Garder~in|Divers|1|Lieu|Multi seulement|Garder~inside|Divers|2|Lieu|Multi seulement|Garder~next to|Divers|2|Lieu|Multi seulement|Garder~on|Divers|1|Lieu|Multi seulement|Garder~outside|Divers|2|Lieu|Multi seulement|Garder~under|Divers|2|Lieu|Multi seulement|Garder~now|Divers|2|Calendrier|Multi seulement|Garder~where|Divers|2|Dialogue||Garder~when|Divers|2|Dialogue||Garder~why|Divers|2|Dialogue||Garder~how|Divers|2|Dialogue||Garder~which|Divers|3|Dialogue||Garder~or|Divers|3|Liaison|Multi seulement|Garder~so|Divers|3|Liaison|Multi seulement|Garder~if|Divers|3|Liaison|Multi seulement|Garder~then|Divers|3|Liaison|Multi seulement|Garder~for|Divers|3|Liaison|Multi seulement|Garder~from|Divers|3|Liaison|Multi seulement|Garder~at|Divers|3|Liaison|Multi seulement|Garder~together|Divers|3|Liaison||Garder~also|Divers|3|Liaison||Garder~maybe|Divers|3|Liaison|Multi avec un verbe seulement|Garder~up|Divers|2|Lieu|Multi seulement|Garder~down|Divers|2|Lieu|Multi seulement|Garder~over|Divers|3|Lieu||Garder~around|Divers|3|Lieu||Garder~through|Divers|3|Lieu||Garder~in front of|Divers|3|Lieu|Multi seulement|Garder~all|Divers|2|Degré||Garder~some|Divers|2|Degré||Garder~many|Divers|3|Degré||Garder~more|Divers|2|Degré||Garder~again|Divers|2|Degré||Garder~yes|Divers|1|Dialogue|Multi seulement|Garder~no|Divers|1|Dialogue|Multi seulement|Garder~please|Divers|1|Dialogue|Multi seulement|Garder~stop|Verbe|2|Mouvement||Garder~turn|Verbe|2|Mouvement||Garder~move|Verbe|2|Mouvement||Garder~bring|Verbe|2|Essentiels||Garder~keep|Verbe|2|Essentiels||Garder~speak|Verbe|2|Communication||Garder~one|Divers|2|Chiffres||Garder~two|Divers|2|Chiffres||Garder~three|Divers|2|Chiffres||Garder~four|Divers|2|Chiffres||Garder~five|Divers|2|Chiffres||Garder~six|Divers|2|Chiffres||Garder~seven|Divers|2|Chiffres||Garder~eight|Divers|2|Chiffres||Garder~nine|Divers|2|Chiffres||Garder~ten|Divers|2|Chiffres||Garder~thirteen|Divers|3|Chiffres||Garder~fifteen|Divers|3|Chiffres||Garder~thirty-three|Divers|3|Chiffres||Garder~thirty-five|Divers|3|Chiffres||Garder~fifty-three|Divers|3|Chiffres||Garder~fifty-five|Divers|3|Chiffres||Garder~one hundred|Divers|3|Chiffres||Garder~one thousand|Divers|3|Chiffres||Garder";
+const CAT_OF = { 'Pronom':'pronoms', 'Verbe':'verbes', 'Nom commun':'noms', 'Nom':'noms', 'Adjectif':'adjectifs', 'Divers':'divers' };
+const MODE_OF = { 'Multi seulement':'multi', 'Multi avec un verbe seulement':'verb', 'Multi avec un adjectif seulement':'adj', 'Multi avec un verbe ou un adjectif':'verbadj' };
+const DEFAULTS = { pronoms:[], verbes:[], noms:[], adjectifs:[], divers:[] };
+const META = {};
+WORDS_RAW.split('~').forEach(r=>{
+  const f = r.split('|');
+  if(f[5] === 'Retirer') return;
+  const c = CAT_OF[f[1]];
+  if(!c) return;
+  DEFAULTS[c].push(f[0]);
+  META[c+'|'+f[0].toLowerCase()] = { l: parseInt(f[2],10) || 2, f: f[3] || '', m: MODE_OF[f[4]] || '' };
+});
+const ALL_DEFAULT_WORDS = new Set();
+Object.keys(DEFAULTS).forEach(c=> DEFAULTS[c].forEach(w=> ALL_DEFAULT_WORDS.add(w.toLowerCase())));
+const DEFAULTS_VERSION = 5; // bump this each time the word list is edited from the desktop copy
 
 // THEMES: extra words, kept apart from the general bank. Activated per icon through the
 // page address, e.g. .../?theme=equitation  (several: ?theme=equitation,foot).
@@ -558,16 +528,9 @@ function setStatus(msg){
   if(msg){ setTimeout(()=>{ if(statusEl.textContent===msg) statusEl.textContent=''; }, 2200); }
 }
 
-function mergeWordLists(defaultWords, storedWords){
-  const seen = new Set((storedWords||[]).map(w=>w.toLowerCase()));
-  const merged = [...(storedWords||[])];
-  (defaultWords||[]).forEach(w=>{
-    if(!seen.has(w.toLowerCase())){
-      merged.push(w);
-      seen.add(w.toLowerCase());
-    }
-  });
-  return merged;
+function handAddedWords(storedWords){
+  // words typed on this device: anything the base list does not already cover
+  return (storedWords||[]).filter(w=> !ALL_DEFAULT_WORDS.has(w.toLowerCase()));
 }
 
 async function loadBank(){
@@ -580,7 +543,7 @@ async function loadBank(){
       // keeping any words added on this device that aren't already covered.
       const mergedBank = { version: DEFAULTS_VERSION };
       CATS.forEach(c=>{
-        mergedBank[c.key] = mergeWordLists(DEFAULTS[c.key], stored[c.key]);
+        mergedBank[c.key] = [...DEFAULTS[c.key], ...handAddedWords(stored[c.key])];
       });
       bank = mergedBank;
       await saveBank();
@@ -632,25 +595,102 @@ function renderCountBtns(){
   });
 }
 
+function getMeta(cat, word){
+  const m = META[cat+'|'+word.toLowerCase()];
+  if(m) return m;
+  let fam = '';
+  activeThemes.forEach(t=>{
+    if(!fam && (THEMES[t][cat]||[]).some(w=>w.toLowerCase()===word.toLowerCase())) fam = THEMES[t].label;
+  });
+  return { l:2, f:fam, m:'' };
+}
+
 function poolFromActive(){
   let pool = [];
   activeCats.forEach(catKey=>{
     const seen = new Set();
     (bank[catKey]||[]).forEach(w=>{
       seen.add(w.toLowerCase());
-      pool.push({ word:w, cat:catKey });
+      const m = getMeta(catKey, w);
+      pool.push({ word:w, cat:catKey, l:m.l, f:m.f, m:m.m });
     });
     // theme words (from the page address) are added on top of the general words
     activeThemes.forEach(t=>{
       (THEMES[t][catKey]||[]).forEach(w=>{
         if(!seen.has(w.toLowerCase())){
           seen.add(w.toLowerCase());
-          pool.push({ word:w, cat:catKey });
+          const m = getMeta(catKey, w);
+          pool.push({ word:w, cat:catKey, l:m.l, f:m.f, m:m.m });
         }
       });
     });
   });
   return pool;
+}
+
+const LEVEL_WEIGHT = { 1:4, 2:2, 3:1 };
+function weightedPick(arr){
+  let total = 0;
+  arr.forEach(p=> total += (LEVEL_WEIGHT[p.l] || 2));
+  let r = Math.random() * total;
+  for(const p of arr){
+    r -= (LEVEL_WEIGHT[p.l] || 2);
+    if(r <= 0) return p;
+  }
+  return arr[arr.length-1];
+}
+
+// 2-3 words: one word per category when possible (a verb, a noun, an adjective...)
+function drawOnce(pool, n){
+  const byCat = {};
+  pool.forEach(p=>{ (byCat[p.cat] = byCat[p.cat] || []).push(p); });
+  let avail = Object.keys(byCat);
+  const picked = [];
+  while(picked.length < n && avail.length){
+    let total = 0;
+    avail.forEach(c=> total += Math.sqrt(byCat[c].length));
+    let r = Math.random() * total, chosen = avail[avail.length-1];
+    for(const c of avail){ r -= Math.sqrt(byCat[c].length); if(r <= 0){ chosen = c; break; } }
+    picked.push(weightedPick(byCat[chosen]));
+    avail = avail.filter(c=> c !== chosen);
+  }
+  if(picked.length < n){
+    // fewer categories than words asked: complete from what is left
+    const rest = pool.filter(p=> !picked.includes(p));
+    while(picked.length < n && rest.length){
+      const w = weightedPick(rest);
+      picked.push(w);
+      rest.splice(rest.indexOf(w), 1);
+    }
+  }
+  return picked;
+}
+
+// small words may only appear next to the right kind of word
+function drawIsValid(picked){
+  const hasV = picked.some(p=> p.cat === 'verbes');
+  const hasA = picked.some(p=> p.cat === 'adjectifs');
+  const hasBig = picked.some(p=> p.cat !== 'divers');
+  return picked.every(p=>{
+    if(!p.m) return true;
+    if(p.m === 'multi') return picked.length >= 2 && hasBig;
+    if(p.m === 'verb') return hasV;
+    if(p.m === 'adj') return hasA;
+    if(p.m === 'verbadj') return hasV || hasA;
+    return true;
+  });
+}
+
+function pickWords(pool, n){
+  const free = pool.filter(p=> !p.m);
+  if(n <= 1){
+    return free.length ? [ weightedPick(free) ] : [];
+  }
+  for(let i=0; i<80; i++){
+    const picked = drawOnce(pool, n);
+    if(picked.length === n && drawIsValid(picked)) return picked;
+  }
+  return free.length ? drawOnce(free, n) : [];
 }
 
 function draw(){
@@ -662,7 +702,8 @@ function draw(){
   }
 
   // a word drawn during this session never comes back until "Nouveau départ" or a page reload
-  const filteredPool = pool.filter(p => !drawnWords.has(p.word.toLowerCase()));
+  const keyOf = p => p.cat + '|' + p.word.toLowerCase();
+  const filteredPool = pool.filter(p => !drawnWords.has(keyOf(p)));
   if(filteredPool.length === 0){
     revealEl.className = 'reveal empty';
     revealEl.textContent = 'Le saladier est vide ! Tape « Nouveau départ » pour le remplir.';
@@ -671,21 +712,18 @@ function draw(){
     return;
   }
 
-  const picked = [];
-  const used = new Set();
   const n = Math.min(drawCount, filteredPool.length);
-  while(picked.length < n){
-    const idx = Math.floor(Math.random() * filteredPool.length);
-    const candidate = filteredPool[idx];
-    if(!used.has(candidate.word)){
-      used.add(candidate.word);
-      picked.push(candidate);
-    }
-    if(used.size >= filteredPool.length) break;
+  const picked = pickWords(filteredPool, n);
+  if(picked.length === 0){
+    revealEl.className = 'reveal empty';
+    revealEl.textContent = 'Il ne reste que des petits mots : tire 2 ou 3 mots à la fois, ou tape « Nouveau départ ».';
+    document.getElementById('clearBtn').style.visibility = 'visible';
+    drawSub.textContent = `${filteredPool.length} mot${filteredPool.length>1?'s':''} restant${filteredPool.length>1?'s':''}`;
+    return;
   }
 
   lastDraw = picked;
-  picked.forEach(p=> drawnWords.add(p.word.toLowerCase()));
+  picked.forEach(p=> drawnWords.add(keyOf(p)));
   const remaining = filteredPool.length - picked.length;
 
   const bowlSvg = document.getElementById('bowlSvg');
@@ -701,14 +739,14 @@ function draw(){
     tile.className = 'tile';
     tile.dataset.cat = p.cat;
     tile.innerHTML = `<span>${p.word}</span>`;
-    attachTileActions(tile, p.word);
+    attachTileActions(tile, p.word, p.f);
     wrap.appendChild(tile);
   });
   revealEl.innerHTML = '';
   revealEl.appendChild(wrap);
   document.getElementById('clearBtn').style.visibility = 'visible';
 
-  drawSub.textContent = `${n} mot${n>1?'s':''} tiré${n>1?'s':''} · ${remaining} restant${remaining>1?'s':''} dans le saladier`;
+  drawSub.textContent = `${picked.length} mot${picked.length>1?'s':''} tiré${picked.length>1?'s':''} · ${remaining} restant${remaining>1?'s':''} dans le saladier`;
 
   history.unshift(picked.map(p=>p.word).join(' + '));
   history = history.slice(0, 8);
@@ -722,17 +760,17 @@ function speakWord(word){
     if(!('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(word);
-    u.lang = 'en-GB'; u.rate = 0.85;
-    const v = window.speechSynthesis.getVoices().find(v=>v.lang && v.lang.replace('_','-')==='en-GB');
+    u.lang = 'en-US'; u.rate = 0.85;
+    const v = window.speechSynthesis.getVoices().find(v=>v.lang && v.lang.replace('_','-')==='en-US');
     if(v) u.voice = v;
     window.speechSynthesis.speak(u);
   }catch(e){}
 }
-function attachTileActions(tile, word){
+function attachTileActions(tile, word, family){
   let timer=null, long=false;
   const showFamily = ()=>{
     long = true;
-    const fam = FAMILIES[word.toLowerCase()] || 'famille non renseignée';
+    const fam = family || 'famille non renseignée';
     let sm = tile.querySelector('small');
     if(!sm){ sm = document.createElement('small'); tile.appendChild(sm); }
     sm.textContent = fam;
