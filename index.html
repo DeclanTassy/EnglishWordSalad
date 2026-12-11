@@ -755,15 +755,33 @@ function draw(){
 
 
 /* tap = prononciation (voix du téléphone) · appui long = famille du mot */
+let voiceCache = null;
+function pickVoice(){
+  try{
+    const vs = window.speechSynthesis.getVoices() || [];
+    if(!vs.length) return null;
+    const norm = v => (v.lang||'').replace('_','-');
+    return vs.find(v=>norm(v)==='en-US' && /samantha|alex|ava|allison|nicky/i.test(v.name))
+        || vs.find(v=>norm(v)==='en-US')
+        || vs.find(v=>norm(v).startsWith('en'))
+        || null;
+  }catch(e){ return null; }
+}
+if('speechSynthesis' in window){
+  try{ window.speechSynthesis.getVoices(); window.speechSynthesis.onvoiceschanged = ()=>{ voiceCache = pickVoice(); }; }catch(e){}
+}
 function speakWord(word){
   try{
-    if(!('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
+    const ss = window.speechSynthesis;
+    if(!ss) return;
+    // on iOS, cancel() right before speak() can swallow the sound: only cancel if something is playing
+    if(ss.speaking || ss.pending){ ss.cancel(); }
+    if(ss.paused){ ss.resume(); }
     const u = new SpeechSynthesisUtterance(word);
-    u.lang = 'en-US'; u.rate = 0.85;
-    const v = window.speechSynthesis.getVoices().find(v=>v.lang && v.lang.replace('_','-')==='en-US');
-    if(v) u.voice = v;
-    window.speechSynthesis.speak(u);
+    u.lang = 'en-US'; u.rate = 0.85; u.volume = 1;
+    const v = voiceCache || pickVoice();
+    if(v){ u.voice = v; u.lang = v.lang.replace('_','-'); }
+    ss.speak(u);
   }catch(e){}
 }
 function attachTileActions(tile, word, family){
@@ -781,7 +799,9 @@ function attachTileActions(tile, word, family){
   const cancel = ()=>clearTimeout(timer);
   tile.addEventListener('pointerleave', cancel);
   tile.addEventListener('pointercancel', cancel);
-  tile.addEventListener('pointerup', ()=>{ cancel(); if(!long) speakWord(word); });
+  tile.addEventListener('pointerup', cancel);
+  // click = a real user gesture, which iOS requires before it lets a page speak
+  tile.addEventListener('click', ()=>{ cancel(); if(!long) speakWord(word); });
   tile.addEventListener('contextmenu', e=>e.preventDefault());
 }
 
