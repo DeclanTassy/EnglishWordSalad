@@ -188,6 +188,8 @@ h1{
   gap:4px;
   animation: pop .35s ease;
 }
+
+.tile{ -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; cursor:pointer; touch-action:manipulation; }
 .tile small{
   font-family:'Open Sans', sans-serif;
   font-size:9px;
@@ -515,6 +517,7 @@ const DEFAULTS = {
     'January','February','March','April','May','June','July','August','September','October','November','December']
 };
 
+const FAMILIES = {"i":"Personnels sujets","you":"Personnels sujets","he":"Personnels sujets","she":"Personnels sujets","it":"Personnels sujets","we":"Personnels sujets","they":"Personnels sujets","this":"Démonstratifs","that":"Démonstratifs","my":"Possessifs","your":"Possessifs","above":"Position / lieu","under":"Position / lieu","happy":"Émotions / états","sad":"Émotions / états","big":"Taille / dimension","small":"Taille / dimension","red":"Couleurs","blue":"Couleurs","fast":"Opposés usuels","slow":"Opposés usuels","hungry":"Émotions / états","tired":"Émotions / états","funny":"Émotions / états","scared":"Émotions / états","hot":"Température / goût","cold":"Température / goût","new":"Opposés usuels","old":"Opposés usuels","beautiful":"Qualités","strong":"Qualités","tall":"Taille / dimension","short":"Taille / dimension","good":"Qualités","bad":"Qualités","nice":"Qualités","kind":"Qualités","young":"Qualités","angry":"Émotions / états","thirsty":"Émotions / états","easy":"Opposés usuels","difficult":"Opposés usuels","clean":"Qualités","green":"Couleurs","yellow":"Couleurs","black":"Couleurs","white":"Couleurs","near":"Opposés usuels","far":"Opposés usuels","full":"Taille / dimension","empty":"Taille / dimension","naughty":"Qualités","spicy":"Température / goût","sweet":"Température / goût","open":"Opposés usuels","closed":"Opposés usuels","seated":"Position","standing":"Position","first":"Ordre","second":"Ordre","third":"Ordre","run":"Mouvement","jump":"Mouvement","eat":"Vie quotidienne","sleep":"Vie quotidienne","play":"Loisirs / créatif","sing":"Loisirs / créatif","dance":"Loisirs / créatif","read":"Loisirs / créatif","write":"Loisirs / créatif","swim":"Mouvement","fly":"Mouvement","walk":"Mouvement","talk":"Communication / social","laugh":"Communication / social","cry":"Communication / social","help":"Communication / social","love":"Désir / sentiment","want":"Désir / sentiment","like":"Désir / sentiment","go":"Verbes essentiels","be":"Verbes essentiels","have":"Verbes essentiels","do":"Verbes essentiels","say":"Verbes essentiels","make":"Verbes essentiels","take":"Verbes essentiels","come":"Mouvement","see":"Perception / pensée","know":"Perception / pensée","get":"Verbes essentiels","give":"Verbes essentiels","find":"Perception / pensée","think":"Perception / pensée","tell":"Verbes essentiels","become":"Désir / sentiment","show":"Communication / social","leave":"Mouvement","feel":"Perception / pensée","put":"Verbes essentiels","look":"Perception / pensée","use":"Vie quotidienne","work":"Vie quotidienne","call":"Communication / social","try":"Vie quotidienne","ask":"Communication / social","need":"Désir / sentiment","start":"Vie quotidienne","live":"Vie quotidienne","watch":"Perception / pensée","drink":"Vie quotidienne","buy":"Vie quotidienne","win":"Loisirs / créatif","fall":"Mouvement","ride":"Mouvement","wear":"Vie quotidienne","draw":"Loisirs / créatif","dog":"Animaux","cat":"Animaux","house":"Maison / objets","ball":"Maison / objets","car":"Maison / objets","book":"Maison / objets","tree":"Nature","sun":"Nature","moon":"Nature","star":"Nature","friend":"Famille / personnes","family":"Famille / personnes","school":"École","teacher":"École","food":"Nourriture","water":"Nourriture","apple":"Nourriture","banana":"Nourriture","chair":"Maison / objets","table":"Maison / objets","sign":"Ville","subway":"Ville","traffic light":"Ville","street":"Ville","shop":"Ville","people":"Famille / personnes","socks":"Vêtements","shoes":"Vêtements","scarf":"Vêtements","pants":"Vêtements","umbrella":"Vêtements","pullover":"Vêtements","shirt":"Vêtements","skirt":"Vêtements","dress":"Vêtements","glasses":"Vêtements","swimsuit":"Vêtements","coat":"Vêtements","cereals":"Repas / aliments","cheese":"Repas / aliments","meat":"Repas / aliments","ice cream":"Repas / aliments","butter":"Repas / aliments","coffee":"Repas / aliments","chocolate":"Repas / aliments","milk":"Repas / aliments","bread":"Repas / aliments","cake":"Repas / aliments","pancakes":"Repas / aliments","sugar":"Repas / aliments","tea":"Repas / aliments","candy":"Repas / aliments","jam":"Repas / aliments","napkin":"Cuisine","spoon":"Cuisine","fork":"Cuisine","bowl":"Cuisine","knife":"Cuisine","cup":"Cuisine","pan":"Cuisine","pot":"Cuisine","microwave":"Cuisine","dish":"Cuisine","fridge":"Cuisine","glass":"Cuisine","plate":"Cuisine","kitchen":"Cuisine","bottle":"Cuisine","dishwasher":"Cuisine","make-up":"Salle de bain","soap":"Salle de bain","comb":"Salle de bain","bathtub":"Salle de bain","hairbrush":"Salle de bain","shower":"Salle de bain","bathroom":"Salle de bain","towel":"Salle de bain","bathrobe":"Salle de bain","shampoo":"Salle de bain","mirror":"Salle de bain","toothbrush":"Salle de bain","toothpaste":"Salle de bain","shower gel":"Salle de bain","bus":"Transports","airplane":"Transports","boat":"Transports","truck":"Transports","train":"Transports","bike":"Transports","motorbike":"Transports","scooter":"Transports","coloring pencils":"École","notebook":"École","pencil":"École","school bag":"École","pen":"École","blackboard":"École","whiteboard":"École","eraser":"École","ruler":"École","student":"École","lesson":"École","desk":"École","video game":"Technologie","camera":"Technologie","screen":"Technologie","television":"Technologie","computer":"Technologie","telephone":"Technologie","mom":"Famille / personnes","dad":"Famille / personnes","girl":"Famille / personnes","boy":"Famille / personnes","rain":"Météo","cloud":"Météo","snow":"Météo","salt":"Repas / aliments","day":"Moments de la journée","night":"Moments de la journée","morning":"Moments de la journée","afternoon":"Moments de la journée","evening":"Moments de la journée","breakfast":"Repas du jour","lunch":"Repas du jour","snack":"Repas du jour","dinner":"Repas du jour","monday":"Jours","tuesday":"Jours","wednesday":"Jours","thursday":"Jours","friday":"Jours","saturday":"Jours","sunday":"Jours","january":"Mois","february":"Mois","march":"Mois","april":"Mois","may":"Mois","june":"Mois","july":"Mois","august":"Mois","september":"Mois","october":"Mois","november":"Mois","december":"Mois","gentle":"Caractère / aspect","brave":"Caractère / aspect","wild":"Caractère / aspect","shiny":"Caractère / aspect","muddy":"Caractère / aspect","calm":"Caractère / aspect","nervous":"Caractère / aspect","brown":"Caractère / aspect","dirty":"Caractère / aspect","trot":"Gestes du cavalier","gallop":"Gestes du cavalier","canter":"Gestes du cavalier","groom":"Gestes du cavalier","feed":"Gestes du cavalier","pat":"Gestes du cavalier","mount":"Gestes du cavalier","lead":"Gestes du cavalier","stop":"Gestes du cavalier","turn":"Gestes du cavalier","brush":"Gestes du cavalier","horse":"Équipement / lieu / animal","pony":"Équipement / lieu / animal","saddle":"Équipement / lieu / animal","reins":"Équipement / lieu / animal","helmet":"Équipement / lieu / animal","boots":"Équipement / lieu / animal","stable":"Équipement / lieu / animal","hay":"Équipement / lieu / animal","carrot":"Équipement / lieu / animal","mane":"Équipement / lieu / animal","tail":"Équipement / lieu / animal","hoof":"Équipement / lieu / animal","field":"Équipement / lieu / animal","fence":"Équipement / lieu / animal","rider":"Équipement / lieu / animal","jockey":"Équipement / lieu / animal","horseshoe":"Équipement / lieu / animal","bridle":"Équipement / lieu / animal","trophy":"Équipement / lieu / animal","ribbon":"Équipement / lieu / animal","arena":"Équipement / lieu / animal","trainer":"Équipement / lieu / animal","behind":"Position / lieu","next to":"Position / lieu","over":"Position / lieu","proud":"Sentiments / état","lucky":"Sentiments / état","disappointed":"Sentiments / état","kick":"Gestes de jeu","shoot":"Gestes de jeu","score":"Gestes de jeu","pass":"Gestes de jeu","lose":"Gestes de jeu","dribble":"Gestes de jeu","save":"Gestes de jeu","tackle":"Gestes de jeu","cheer":"Gestes de jeu","celebrate":"Gestes de jeu","goal":"Jeu / équipement / lieu","goalkeeper":"Jeu / équipement / lieu","player":"Jeu / équipement / lieu","team":"Jeu / équipement / lieu","match":"Jeu / équipement / lieu","referee":"Jeu / équipement / lieu","whistle":"Jeu / équipement / lieu","pitch":"Jeu / équipement / lieu","net":"Jeu / équipement / lieu","stadium":"Jeu / équipement / lieu","fan":"Jeu / équipement / lieu","coach":"Jeu / équipement / lieu","captain":"Jeu / équipement / lieu","medal":"Jeu / équipement / lieu","penalty":"Jeu / équipement / lieu","corner":"Jeu / équipement / lieu","football":"Jeu / équipement / lieu","goal kick":"Jeu / équipement / lieu","flag":"Jeu / équipement / lieu","jersey":"Jeu / équipement / lieu","supporter":"Jeu / équipement / lieu","half-time":"Jeu / équipement / lieu","red card":"Jeu / équipement / lieu","yellow card":"Jeu / équipement / lieu","training":"Jeu / équipement / lieu","against":"Position / lieu","in front of":"Position / lieu","between":"Position / lieu","graceful":"Qualité du mouvement","light":"Qualité du mouvement","elegant":"Qualité du mouvement","spin":"Mouvements","twirl":"Mouvements","stretch":"Mouvements","move":"Mouvements","bend":"Mouvements","practice":"Mouvements","perform":"Mouvements","clap":"Mouvements","listen":"Mouvements","smile":"Mouvements","dancer":"Spectacle / équipement","ballet":"Spectacle / équipement","music":"Spectacle / équipement","song":"Spectacle / équipement","stage":"Spectacle / équipement","costume":"Spectacle / équipement","tutu":"Spectacle / équipement","step":"Spectacle / équipement","rhythm":"Spectacle / équipement","partner":"Spectacle / équipement","performance":"Spectacle / équipement","ballerina":"Spectacle / équipement","class":"Spectacle / équipement","audience":"Spectacle / équipement","together":"Liaison","alone":"Liaison","around":"Position / lieu"};
 const DEFAULTS_VERSION = 4; // bump this each time DEFAULTS is edited from the desktop copy
 
 // THEMES: extra words, kept apart from the general bank. Activated per icon through the
@@ -698,6 +701,7 @@ function draw(){
     tile.className = 'tile';
     tile.dataset.cat = p.cat;
     tile.innerHTML = `<span>${p.word}</span>`;
+    attachTileActions(tile, p.word);
     wrap.appendChild(tile);
   });
   revealEl.innerHTML = '';
@@ -709,6 +713,38 @@ function draw(){
   history.unshift(picked.map(p=>p.word).join(' + '));
   history = history.slice(0, 8);
   renderHistory();
+}
+
+
+/* tap = prononciation (voix du téléphone) · appui long = famille du mot */
+function speakWord(word){
+  try{
+    if(!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(word);
+    u.lang = 'en-GB'; u.rate = 0.85;
+    const v = window.speechSynthesis.getVoices().find(v=>v.lang && v.lang.replace('_','-')==='en-GB');
+    if(v) u.voice = v;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function attachTileActions(tile, word){
+  let timer=null, long=false;
+  const showFamily = ()=>{
+    long = true;
+    const fam = FAMILIES[word.toLowerCase()] || 'famille non renseignée';
+    let sm = tile.querySelector('small');
+    if(!sm){ sm = document.createElement('small'); tile.appendChild(sm); }
+    sm.textContent = fam;
+    clearTimeout(tile._hide);
+    tile._hide = setTimeout(()=>{ const x=tile.querySelector('small'); if(x) x.remove(); }, 3500);
+  };
+  tile.addEventListener('pointerdown', ()=>{ long=false; clearTimeout(timer); timer=setTimeout(showFamily, 450); });
+  const cancel = ()=>clearTimeout(timer);
+  tile.addEventListener('pointerleave', cancel);
+  tile.addEventListener('pointercancel', cancel);
+  tile.addEventListener('pointerup', ()=>{ cancel(); if(!long) speakWord(word); });
+  tile.addEventListener('contextmenu', e=>e.preventDefault());
 }
 
 function renderHistory(){
