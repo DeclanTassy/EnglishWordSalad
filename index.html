@@ -507,6 +507,24 @@ const urlThemes = (new URLSearchParams(window.location.search).get('theme') || '
   .split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
 const activeThemes = urlThemes.filter((t,i)=> THEMES[t] && urlThemes.indexOf(t) === i);
 
+// A theme can be written either as plain arrays (level 2, family = theme label) or with a
+// raw string  'word|nature|level|family|mode|decision' joined by '~'  (same format as WORDS_RAW).
+// Inside a theme, the theme's own level and family win over the general ones; the mode stays general.
+const THEME_META = {};
+Object.keys(THEMES).forEach(t=>{
+  const th = THEMES[t];
+  CATS.forEach(c=>{ th[c.key] = th[c.key] || []; });
+  if(!th.raw) return;
+  th.raw.split('~').forEach(r=>{
+    const f = r.split('|');
+    if(!f[0] || f[5] === 'Retirer') return;
+    const c = CAT_OF[f[1]];
+    if(!c) return;
+    if(!th[c].some(w=>w.toLowerCase()===f[0].toLowerCase())) th[c].push(f[0]);
+    THEME_META[t+'|'+c+'|'+f[0].toLowerCase()] = { l: parseInt(f[2],10) || 2, f: f[3] || th.label, m: MODE_OF[f[4]] || '' };
+  });
+});
+
 const STORAGE_KEY = 'word-bank-v1';
 
 let bank = null;
@@ -596,13 +614,16 @@ function renderCountBtns(){
 }
 
 function getMeta(cat, word){
-  const m = META[cat+'|'+word.toLowerCase()];
-  if(m) return m;
-  let fam = '';
-  activeThemes.forEach(t=>{
-    if(!fam && (THEMES[t][cat]||[]).some(w=>w.toLowerCase()===word.toLowerCase())) fam = THEMES[t].label;
-  });
-  return { l:2, f:fam, m:'' };
+  const key = word.toLowerCase();
+  const gen = META[cat+'|'+key];
+  let level = gen ? gen.l : 2, fam = gen ? gen.f : '', mode = gen ? gen.m : '';
+  // inside an active theme, the theme's level and family override the general ones
+  for(const t of activeThemes){
+    const tm = THEME_META[t+'|'+cat+'|'+key];
+    if(tm){ level = tm.l; fam = tm.f; if(!gen) mode = tm.m; break; }
+    if(!gen && (THEMES[t][cat]||[]).some(w=>w.toLowerCase()===key)){ fam = THEMES[t].label; break; }
+  }
+  return { l:level, f:fam, m:mode };
 }
 
 function poolFromActive(){
