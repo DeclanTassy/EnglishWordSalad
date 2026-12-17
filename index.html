@@ -399,9 +399,7 @@ h1{
 
 /* header row + settings */
 .head-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:-10px; }
-.title-block h1{ display:flex; align-items:baseline; gap:10px; flex-wrap:nowrap; white-space:nowrap; }
-.subtitle{ font-family:'Baloo 2', sans-serif; font-size:15px; font-weight:600; color:var(--ink-soft); letter-spacing:0.01em; }
-.subtitle b{ font-weight:800; color:var(--ink); }
+.title-block h1{ white-space:nowrap; font-size:clamp(22px, 7.4vw, 28px); }
 .gear-btn{
   width:32px; height:32px; flex:none; border-radius:10px;
   border:2px solid var(--line); background:var(--white); color:var(--ink);
@@ -426,14 +424,15 @@ h1{
   padding:10px 18px; font-family:'Open Sans', sans-serif; font-weight:700; font-size:14px; cursor:pointer;
 }
 .sec-title{ font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink-soft); font-weight:700; margin:0 0 8px; }
-.checks{ display:flex; flex-wrap:wrap; gap:8px; }
+.checks{ display:flex; flex-direction:column; gap:6px; }
+#chips{ flex-direction:column; flex-wrap:nowrap; gap:6px; }
 .check{
-  display:flex; align-items:center; gap:8px; background:var(--white);
-  border:2px solid var(--line); border-radius:12px; padding:10px 14px;
-  font-weight:700; font-size:14px; color:var(--ink); cursor:pointer; user-select:none;
+  display:flex; align-items:center; gap:10px; background:var(--white);
+  border:2px solid var(--line); border-radius:10px; padding:6px 12px;
+  font-weight:700; font-size:13px; color:var(--ink); cursor:pointer; user-select:none;
 }
-.check input{ width:20px; height:20px; accent-color:var(--ink); }
-.check .dot{ width:12px; height:12px; border-radius:50%; flex:none; }
+.check input{ width:16px; height:16px; margin:0; accent-color:var(--ink); }
+.check .dot{ width:10px; height:10px; border-radius:50%; flex:none; }
 .check[data-on="true"]{ border-color:var(--ink); }
 .note{ font-size:11px; color:var(--ink-soft); margin:8px 0 0; }
 .sheet .manage{ border-top:2px solid var(--line); padding-top:14px; }
@@ -460,7 +459,7 @@ h1{
     </button>
   </div>
   <div class="title-block">
-    <h1>BoB <span class="subtitle"><b>B</b>owl <b>o</b>f <b>B</b>ricks</span></h1>
+    <h1>BoB - Bowl of Bricks</h1>
     <p class="theme-line" id="themeLine"></p>
   </div>
 
