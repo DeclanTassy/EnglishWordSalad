@@ -536,9 +536,9 @@ h1{
 
 <script>
 const CATS = [
-  { key:'pronoms', label:'Pronouns', color:'#3A4A73' },
-  { key:'verbes', label:'Verbs', color:'#4A7C59' },
   { key:'noms', label:'Nouns', color:'#7A5980' },
+  { key:'verbes', label:'Verbs', color:'#4A7C59' },
+  { key:'pronoms', label:'Pronouns', color:'#3A4A73' },
   { key:'adjectifs', label:'Adjectives', color:'#D99A08' },
   { key:'divers', label:'Extras', color:'#2F7F86' }
 ];
@@ -607,7 +607,8 @@ const STORAGE_KEY = 'word-bank-v1';
 let bank = null;
 // ---- settings (remembered on the device: the last settings become the default)
 const SETTINGS_KEY = 'bob-settings-v1';
-const SOURCES = [{ key:'general', label:'General' }, ...Object.keys(THEMES).map(k=>({ key:k, label:THEMES[k].label }))];
+const SOURCE_ORDER = ['general', 'foot', 'equitation'];
+const SOURCES = SOURCE_ORDER.filter(k=> k==='general' || THEMES[k]).map(k=>({ key:k, label: k==='general' ? 'General' : THEMES[k].label }));
 function defaultSettings(){ return { sources:['general'], cats:CATS.map(c=>c.key), levels:[1,2,3], count:1 }; }
 let settings = defaultSettings();
 function loadSettings(){
