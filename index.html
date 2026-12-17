@@ -6,8 +6,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Saladier">
-<title>Saladier de mots</title>
+<meta name="apple-mobile-web-app-title" content="BoB">
+<title>BoB · Bowl of Bricks</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Open+Sans:wght@400;600;700&display=swap');
 
@@ -40,7 +40,7 @@ body{
 .app{
   max-width:480px;
   margin:0 auto;
-  padding:max(env(safe-area-inset-top), 44px) 16px calc(40px + env(safe-area-inset-bottom));
+  padding:max(calc(env(safe-area-inset-top) + 28px), 56px) 16px calc(40px + env(safe-area-inset-bottom));
   display:flex;
   flex-direction:column;
   gap:18px;
@@ -396,6 +396,49 @@ h1{
   cursor:pointer;
 }
 
+
+/* header row + settings */
+.head-row{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+.subtitle{ margin:0; font-size:12px; font-weight:700; color:var(--ink-soft); letter-spacing:0.04em; }
+.gear-btn{
+  width:44px; height:44px; flex:none; border-radius:14px;
+  border:2px solid var(--line); background:var(--white); color:var(--ink);
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+}
+.gear-btn:focus-visible{ outline:3px solid var(--ink); outline-offset:2px; }
+.sheet{
+  position:fixed; inset:0; z-index:50; background:var(--paper);
+  overflow-y:auto; -webkit-overflow-scrolling:touch;
+  display:none;
+}
+.sheet.open{ display:block; }
+.sheet-inner{
+  max-width:480px; margin:0 auto;
+  padding:max(calc(env(safe-area-inset-top) + 28px), 56px) 16px calc(40px + env(safe-area-inset-bottom));
+  display:flex; flex-direction:column; gap:22px;
+}
+.sheet-head{ display:flex; align-items:center; justify-content:space-between; }
+.sheet-head h2{ font-family:'Baloo 2', sans-serif; font-size:24px; font-weight:800; margin:0; }
+.done-btn{
+  border:none; background:var(--ink); color:var(--white); border-radius:999px;
+  padding:10px 18px; font-family:'Open Sans', sans-serif; font-weight:700; font-size:14px; cursor:pointer;
+}
+.sec-title{ font-size:11px; letter-spacing:0.14em; text-transform:uppercase; color:var(--ink-soft); font-weight:700; margin:0 0 8px; }
+.checks{ display:flex; flex-wrap:wrap; gap:8px; }
+.check{
+  display:flex; align-items:center; gap:8px; background:var(--white);
+  border:2px solid var(--line); border-radius:12px; padding:10px 14px;
+  font-weight:700; font-size:14px; color:var(--ink); cursor:pointer; user-select:none;
+}
+.check input{ width:20px; height:20px; accent-color:var(--ink); }
+.check[data-on="true"]{ border-color:var(--ink); }
+.note{ font-size:11px; color:var(--ink-soft); margin:8px 0 0; }
+.sheet .manage{ border-top:2px solid var(--line); padding-top:14px; }
+.reset-all{
+  border:2px solid var(--line); background:var(--white); border-radius:12px; padding:12px;
+  font-family:'Open Sans', sans-serif; font-weight:700; font-size:13px; color:var(--ink-soft); cursor:pointer;
+}
+
 .status{
   font-size:11px;
   color:var(--ink-soft);
@@ -407,13 +450,17 @@ h1{
 <body>
 <div class="app">
 
-  <div>
-    <p class="kicker">Hibernia · Kids</p>
-    <h1>Le saladier de mots</h1>
-    <p class="theme-line" id="themeLine"></p>
+  <div class="head-row">
+    <div>
+      <p class="kicker">Hibernia · Kids</p>
+      <h1>BoB</h1>
+      <p class="subtitle">Bowl of Bricks</p>
+      <p class="theme-line" id="themeLine"></p>
+    </div>
+    <button class="gear-btn" id="gearBtn" aria-label="Réglages">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    </button>
   </div>
-
-  <div class="chips" id="chips"></div>
 
   <div class="count-row">
     <span class="count-label">Mots à tirer</span>
@@ -451,6 +498,28 @@ h1{
     <div class="history-strip" id="history"></div>
   </div>
 
+</div>
+
+<div class="sheet" id="settings" aria-hidden="true">
+  <div class="sheet-inner">
+    <div class="sheet-head">
+      <h2>Réglages</h2>
+      <button class="done-btn" id="doneBtn">OK</button>
+    </div>
+    <div>
+      <p class="sec-title">Thèmes</p>
+      <div class="checks" id="sourceBoxes"></div>
+      <p class="note">Les pronoms de Général restent toujours disponibles. Décoche « Général » pour tirer uniquement dans un thème.</p>
+    </div>
+    <div>
+      <p class="sec-title">Catégories</p>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div>
+      <p class="sec-title">Niveaux</p>
+      <div class="checks" id="levelBoxes"></div>
+      <p class="note" id="poolNote"></p>
+    </div>
   <div class="manage">
     <button class="manage-toggle" id="manageToggle">
       <span>Gérer les mots</span>
@@ -460,6 +529,8 @@ h1{
     <div class="status" id="status"></div>
   </div>
 
+    <button class="reset-all" id="resetAll">Tout réinitialiser</button>
+  </div>
 </div>
 
 <script>
@@ -473,7 +544,7 @@ const CATS = [
 
 // WORDS_RAW: word|nature|level|family|mode|decision, one entry per "~". Source: the validation
 // spreadsheet (tab Général). level 1 = essential (drawn most often), 3 = rare.
-const WORDS_RAW = "he|Pronom|1|Pronoms||Garder~I|Pronom|1|Pronoms||Garder~it|Pronom|1|Pronoms||Garder~she|Pronom|1|Pronoms||Garder~they|Pronom|1|Pronoms||Garder~we|Pronom|1|Pronoms||Garder~you|Pronom|1|Pronoms||Garder~that|Pronom|2|Pronoms||Garder~this|Pronom|2|Pronoms||Garder~her|Pronom|2|Pronoms||Garder~him|Pronom|2|Pronoms||Garder~his|Pronom|2|Pronoms||Garder~our|Pronom|2|Pronoms||Garder~their|Pronom|2|Pronoms||Garder~them|Pronom|2|Pronoms||Garder~us|Pronom|2|Pronoms||Garder~what|Divers|2|Dialogue||Garder~who|Divers|2|Dialogue||Garder~my|Pronom|2|Pronoms||Garder~your|Pronom|2|Pronoms||Garder~like|Verbe|1|Esprit||Garder~love|Verbe|1|Esprit||Garder~want|Verbe|1|Esprit||Garder~play|Verbe|1|Loisirs||Garder~come|Verbe|1|Mouvement||Garder~jump|Verbe|1|Mouvement||Garder~run|Verbe|1|Mouvement||Garder~see|Verbe|1|Sens||Garder~be|Verbe|1|Essentiels||Garder~do|Verbe|1|Essentiels||Garder~go|Verbe|1|Essentiels||Garder~have|Verbe|1|Essentiels||Garder~make|Verbe|1|Essentiels||Garder~take|Verbe|1|Essentiels||Garder~eat|Verbe|1|Quotidien||Garder~close|Verbe|2|Quotidien||Garder~open|Verbe|2|Quotidien||Garder~ask|Verbe|2|Communication||Garder~call|Verbe|3|Communication||Garder~cry|Verbe|3|Communication||Garder~help|Verbe|1|Communication||Garder~laugh|Verbe|3|Communication||Garder~talk|Verbe|3|Communication||Garder~build|Verbe|3|Loisirs||Garder~cut|Verbe|3|Loisirs||Garder~paint|Verbe|3|Loisirs||Garder~need|Verbe|2|Esprit||Garder~dance|Verbe|2|Loisirs||Garder~read|Verbe|2|Loisirs||Garder~sing|Verbe|2|Loisirs||Garder~write|Verbe|2|Loisirs||Garder~catch|Verbe|3|Mouvement||Garder~climb|Verbe|3|Mouvement||Garder~fly|Verbe|3|Mouvement||Garder~hide|Verbe|3|Mouvement||Garder~leave|Verbe|2|Mouvement||Garder~pull|Verbe|2|Mouvement||Garder~push|Verbe|2|Mouvement||Garder~sit|Verbe|3|Mouvement||Garder~stand|Verbe|3|Mouvement||Garder~swim|Verbe|2|Mouvement||Garder~throw|Verbe|3|Mouvement||Garder~walk|Verbe|3|Mouvement||Garder~choose|Verbe|2|Esprit||Garder~forget|Verbe|3|Esprit||Garder~remember|Verbe|3|Esprit||Garder~feel|Verbe|2|Sens||Garder~find|Verbe|2|Esprit||Garder~hear|Verbe|2|Sens||Garder~know|Verbe|2|Esprit||Garder~listen|Verbe|2|Sens||Garder~look|Verbe|2|Sens||Garder~smell|Verbe|3|Sens||Garder~think|Verbe|2|Esprit||Garder~watch|Verbe|3|Sens||Garder~share|Verbe|3|Communication||Garder~get|Verbe|2|Essentiels||Garder~give|Verbe|2|Essentiels||Garder~put|Verbe|2|Essentiels||Garder~say|Verbe|2|Essentiels||Garder~tell|Verbe|2|Essentiels||Garder~buy|Verbe|3|Quotidien||Garder~cook|Verbe|3|Quotidien||Garder~drink|Verbe|2|Quotidien||Garder~live|Verbe|2|Quotidien||Garder~sleep|Verbe|2|Quotidien||Garder~start|Verbe|2|Quotidien||Garder~try|Verbe|2|Quotidien||Garder~use|Verbe|2|Quotidien||Garder~wait|Verbe|2|Quotidien||Garder~wash|Verbe|2|Quotidien||Garder~work|Verbe|2|Quotidien||Garder~learn|Verbe|2|École||Garder~teach|Verbe|3|École||Garder~hug|Verbe|3|Esprit||Garder~smile|Verbe|3|Esprit||Garder~show|Verbe|3|Communication||Garder~become|Verbe|3|Esprit||Garder~draw|Verbe|3|Loisirs||Garder~win|Verbe|2|Loisirs||Garder~fall|Verbe|3|Mouvement||Garder~ride|Verbe|3|Mouvement||Garder~wear|Verbe|3|Quotidien||Garder~cat|Nom commun|1|Animaux||Garder~dog|Nom commun|1|Animaux||Garder~boy|Nom commun|1|Personnes||Garder~dad|Nom commun|1|Personnes||Garder~family|Nom commun|1|Personnes||Garder~friend|Nom commun|1|Personnes||Garder~girl|Nom commun|1|Personnes||Garder~mom|Nom commun|1|Personnes||Garder~ball|Nom commun|1|Maison||Garder~book|Nom commun|1|Maison||Garder~car|Nom commun|1|Transports||Garder~house|Nom commun|1|Maison||Garder~sun|Nom commun|1|Nature||Garder~tree|Nom commun|1|Nature||Garder~apple|Nom commun|1|Nourriture||Garder~food|Nom commun|1|Nourriture||Garder~water|Nom commun|1|Nourriture||Garder~school|Nom commun|1|École||Garder~teacher|Nom commun|1|École||Garder~arm|Nom commun|2|Corps||Garder~eye|Nom commun|2|Corps||Garder~foot|Nom commun|2|Corps||Garder~hair|Nom commun|2|Corps||Garder~hand|Nom commun|2|Corps||Garder~head|Nom commun|2|Corps||Garder~leg|Nom commun|2|Corps||Garder~mouth|Nom commun|2|Corps||Garder~nose|Nom commun|2|Corps||Garder~baby|Nom commun|2|Personnes||Garder~brother|Nom commun|2|Personnes||Garder~man|Nom commun|2|Personnes||Garder~people|Nom commun|2|Personnes||Garder~sister|Nom commun|2|Personnes||Garder~woman|Nom commun|2|Personnes||Garder~Friday|Nom commun|2|Calendrier||Garder~Monday|Nom commun|2|Calendrier||Garder~Saturday|Nom commun|2|Calendrier||Garder~Sunday|Nom commun|2|Calendrier||Garder~Thursday|Nom commun|2|Calendrier||Garder~Tuesday|Nom commun|2|Calendrier||Garder~Wednesday|Nom commun|2|Calendrier||Garder~bag|Nom commun|2|Maison||Garder~bed|Nom commun|2|Maison||Garder~box|Nom commun|2|Maison||Garder~chair|Nom commun|2|Maison||Garder~door|Nom commun|2|Maison||Garder~key|Nom commun|3|Maison||Garder~table|Nom commun|2|Maison||Garder~toy|Nom commun|2|Maison||Garder~window|Nom commun|3|Maison||Garder~afternoon|Nom commun|2|Calendrier||Garder~day|Nom commun|2|Calendrier||Garder~evening|Nom commun|2|Calendrier||Garder~morning|Nom commun|2|Calendrier||Garder~night|Nom commun|2|Calendrier||Garder~cloud|Nom commun|2|Météo||Garder~rain|Nom commun|2|Météo||Garder~snow|Nom commun|2|Météo||Garder~wind|Nom commun|2|Météo||Garder~beach|Nom commun|3|Nature||Garder~flower|Nom commun|3|Nature||Garder~moon|Nom commun|3|Nature||Garder~mountain|Nom commun|3|Nature||Garder~river|Nom commun|3|Nature||Garder~sea|Nom commun|3|Nature||Garder~sky|Nom commun|3|Nature||Garder~star|Nom commun|3|Nature||Garder~banana|Nom commun|2|Nourriture||Garder~map|Nom commun|3|Maison||Garder~money|Nom commun|3|Maison||Garder~bread|Nom commun|3|Nourriture||Garder~butter|Nom commun|3|Nourriture||Garder~cake|Nom commun|2|Nourriture||Garder~candy|Nom commun|2|Nourriture||Garder~cereals|Nom commun|2|Nourriture||Garder~cheese|Nom commun|2|Nourriture||Garder~chocolate|Nom commun|2|Nourriture||Garder~coffee|Nom commun|2|Nourriture||Garder~ice cream|Nom commun|2|Nourriture||Garder~jam|Nom commun|2|Nourriture||Garder~meat|Nom commun|2|Nourriture||Garder~milk|Nom commun|2|Nourriture||Garder~pancakes|Nom commun|2|Nourriture||Garder~salt|Nom commun|2|Nourriture||Garder~sugar|Nom commun|2|Nourriture||Garder~tea|Nom commun|2|Nourriture||Garder~breakfast|Nom commun|2|Nourriture||Garder~dinner|Nom commun|2|Nourriture||Garder~lunch|Nom commun|2|Nourriture||Garder~snack|Nom commun|2|Nourriture||Garder~autumn|Nom commun|2|Calendrier||Garder~spring|Nom commun|2|Calendrier||Garder~summer|Nom commun|2|Calendrier||Garder~winter|Nom commun|2|Calendrier||Garder~camera|Nom commun|3|Maison||Garder~computer|Nom commun|3|Maison||Garder~screen|Nom commun|3|Maison||Garder~telephone|Nom commun|2|Maison||Garder~television|Nom commun|3|Maison||Garder~video game|Nom commun|3|Maison||Garder~month|Nom commun|3|Calendrier||Garder~time|Nom commun|3|Calendrier||Garder~week|Nom commun|3|Calendrier||Garder~year|Nom commun|3|Calendrier||Garder~airplane|Nom commun|2|Transports||Garder~bike|Nom commun|2|Transports||Garder~boat|Nom commun|2|Transports||Garder~bus|Nom commun|2|Transports||Garder~motorbike|Nom commun|2|Transports||Garder~scooter|Nom commun|2|Transports||Garder~train|Nom commun|2|Transports||Garder~truck|Nom commun|2|Transports||Garder~bridge|Nom commun|3|Ville||Garder~city|Nom commun|2|Ville||Garder~park|Nom commun|2|Ville||Garder~road|Nom commun|2|Ville||Garder~shop|Nom commun|2|Ville||Garder~sign|Nom commun|3|Ville||Garder~street|Nom commun|2|Ville||Garder~subway|Nom commun|2|Ville||Garder~traffic light|Nom commun|3|Ville||Garder~passport|Nom commun|2|Transports||Garder~suitcase|Nom commun|2|Transports||Garder~coat|Nom commun|2|Vêtements||Garder~dress|Nom commun|2|Vêtements||Garder~glasses|Nom commun|2|Vêtements||Garder~pants|Nom commun|2|Vêtements||Garder~pullover|Nom commun|2|Vêtements||Garder~scarf|Nom commun|3|Vêtements||Garder~shirt|Nom commun|2|Vêtements||Garder~shoes|Nom commun|2|Vêtements||Garder~skirt|Nom commun|3|Vêtements||Garder~socks|Nom commun|2|Vêtements||Garder~swimsuit|Nom commun|3|Vêtements||Garder~umbrella|Nom commun|2|Vêtements||Garder~blackboard|Nom commun|2|École||Garder~coloring pencils|Nom commun|2|École||Garder~desk|Nom commun|2|École||Garder~eraser|Nom commun|2|École||Garder~lesson|Nom commun|2|École||Garder~notebook|Nom commun|2|École||Garder~pen|Nom commun|2|École||Garder~pencil|Nom commun|2|École||Garder~ruler|Nom commun|2|École||Garder~school bag|Nom commun|2|École||Garder~student|Nom commun|2|École||Garder~whiteboard|Nom commun|2|École||Garder~bottle|Nom commun|3|Cuisine||Garder~bowl|Nom commun|3|Cuisine||Garder~cup|Nom commun|3|Cuisine||Garder~dish|Nom commun|3|Cuisine||Garder~dishwasher|Nom commun|3|Cuisine||Garder~fork|Nom commun|2|Cuisine||Garder~fridge|Nom commun|3|Cuisine||Garder~glass|Nom commun|2|Cuisine||Garder~kitchen|Nom commun|2|Cuisine||Garder~knife|Nom commun|2|Cuisine||Garder~microwave|Nom commun|3|Cuisine||Garder~napkin|Nom commun|3|Cuisine||Garder~pan|Nom commun|3|Cuisine||Garder~plate|Nom commun|2|Cuisine||Garder~pot|Nom commun|3|Cuisine||Garder~spoon|Nom commun|2|Cuisine||Garder~April|Nom commun|2|Calendrier||Garder~August|Nom commun|2|Calendrier||Garder~December|Nom commun|2|Calendrier||Garder~February|Nom commun|2|Calendrier||Garder~January|Nom commun|2|Calendrier||Garder~July|Nom commun|2|Calendrier||Garder~June|Nom commun|2|Calendrier||Garder~March|Nom commun|2|Calendrier||Garder~May|Nom commun|2|Calendrier||Garder~November|Nom commun|2|Calendrier||Garder~October|Nom commun|2|Calendrier||Garder~September|Nom commun|2|Calendrier||Garder~bathrobe|Nom commun|3|Salle de bain||Garder~bathroom|Nom commun|2|Salle de bain||Garder~bathtub|Nom commun|3|Salle de bain||Garder~comb|Nom commun|3|Salle de bain||Garder~hairbrush|Nom commun|3|Salle de bain||Garder~make-up|Nom commun|3|Salle de bain||Garder~mirror|Nom commun|3|Salle de bain||Garder~shampoo|Nom commun|3|Salle de bain||Garder~shower|Nom commun|2|Salle de bain||Garder~shower gel|Nom commun|3|Salle de bain||Garder~soap|Nom commun|3|Salle de bain||Garder~toothbrush|Nom commun|2|Salle de bain||Garder~toothpaste|Nom commun|2|Salle de bain||Garder~towel|Nom commun|3|Salle de bain||Garder~black|Adjectif|1|Couleurs||Garder~blue|Adjectif|1|Couleurs||Garder~green|Adjectif|1|Couleurs||Garder~red|Adjectif|1|Couleurs||Garder~white|Adjectif|1|Couleurs||Garder~yellow|Adjectif|1|Couleurs||Garder~fast|Adjectif|1|Vitesse||Garder~new|Adjectif|1|Âge||Garder~old|Adjectif|1|Âge||Garder~slow|Adjectif|1|Vitesse||Garder~bad|Adjectif|1|Qualités||Garder~good|Adjectif|1|Qualités||Garder~big|Adjectif|1|Taille||Garder~small|Adjectif|1|Taille||Garder~cold|Adjectif|1|Sensations||Garder~hot|Adjectif|1|Sensations||Garder~happy|Adjectif|1|Émotions||Garder~sad|Adjectif|1|Émotions||Garder~cloudy|Adjectif|2|Météo||Garder~rainy|Adjectif|2|Météo||Garder~sunny|Adjectif|2|Météo||Garder~windy|Adjectif|2|Météo||Garder~closed|Adjectif|2|État||Garder~easy|Adjectif|2|État||Garder~open|Adjectif|2|État||Garder~first|Adjectif|2|Ordre||Garder~second|Adjectif|2|Ordre||Garder~third|Adjectif|2|Ordre||Garder~beautiful|Adjectif|2|Qualités||Garder~clean|Adjectif|2|Qualités||Garder~dark|Adjectif|2|Qualités||Garder~dirty|Adjectif|2|Qualités||Garder~kind|Adjectif|2|Qualités||Garder~loud|Adjectif|2|Qualités||Garder~nice|Adjectif|2|Qualités||Garder~poor|Adjectif|2|Qualités||Garder~quiet|Adjectif|2|Qualités||Garder~rich|Adjectif|2|Qualités||Garder~strong|Adjectif|2|Qualités||Garder~young|Adjectif|2|Âge||Garder~empty|Adjectif|2|Taille||Garder~full|Adjectif|2|Taille||Garder~heavy|Adjectif|2|Taille||Garder~light|Adjectif|2|Taille||Garder~long|Adjectif|2|Taille||Garder~short|Adjectif|2|Taille||Garder~tall|Adjectif|2|Taille||Garder~dry|Adjectif|2|Sensations||Garder~sweet|Adjectif|2|Sensations||Garder~wet|Adjectif|2|Sensations||Garder~angry|Adjectif|2|Émotions||Garder~funny|Adjectif|2|Émotions||Garder~hungry|Adjectif|2|Émotions||Garder~scared|Adjectif|2|Émotions||Garder~tired|Adjectif|2|Émotions||Garder~difficult|Adjectif|3|État||Garder~far|Adjectif|3|État||Garder~near|Adjectif|3|État||Garder~seated|Adjectif|3|État||Garder~standing|Adjectif|3|État||Garder~naughty|Adjectif|3|Qualités||Garder~spicy|Adjectif|3|Sensations||Garder~thirsty|Adjectif|3|Émotions||Garder~always|Divers|3|Degré|Multi avec un verbe seulement|Garder~never|Divers|3|Degré|Multi avec un verbe seulement|Garder~often|Divers|3|Degré|Multi avec un verbe seulement|Garder~too|Divers|3|Degré|Multi avec un verbe ou un adjectif|Garder~very|Divers|2|Degré|Multi avec un adjectif seulement|Garder~and|Divers|1|Liaison|Multi seulement|Garder~because|Divers|2|Liaison|Multi seulement|Garder~but|Divers|2|Liaison|Multi seulement|Garder~with|Divers|2|Liaison|Multi seulement|Garder~without|Divers|2|Liaison|Multi seulement|Garder~here|Divers|2|Lieu|Multi seulement|Garder~there|Divers|2|Lieu|Multi seulement|Garder~not|Divers|2|Liaison|Multi avec un verbe ou un adjectif|Garder~above|Divers|2|Lieu|Multi seulement|Garder~behind|Divers|2|Lieu|Multi seulement|Garder~between|Divers|2|Lieu|Multi seulement|Garder~in|Divers|1|Lieu|Multi seulement|Garder~inside|Divers|2|Lieu|Multi seulement|Garder~next to|Divers|2|Lieu|Multi seulement|Garder~on|Divers|1|Lieu|Multi seulement|Garder~outside|Divers|2|Lieu|Multi seulement|Garder~under|Divers|2|Lieu|Multi seulement|Garder~now|Divers|2|Calendrier|Multi seulement|Garder~where|Divers|2|Dialogue||Garder~when|Divers|2|Dialogue||Garder~why|Divers|2|Dialogue||Garder~how|Divers|2|Dialogue||Garder~which|Divers|3|Dialogue||Garder~or|Divers|3|Liaison|Multi seulement|Garder~so|Divers|3|Liaison|Multi seulement|Garder~if|Divers|3|Liaison|Multi seulement|Garder~then|Divers|3|Liaison|Multi seulement|Garder~for|Divers|3|Liaison|Multi seulement|Garder~from|Divers|3|Liaison|Multi seulement|Garder~at|Divers|3|Liaison|Multi seulement|Garder~together|Divers|3|Liaison||Garder~also|Divers|3|Liaison||Garder~maybe|Divers|3|Liaison|Multi avec un verbe seulement|Garder~up|Divers|2|Lieu|Multi seulement|Garder~down|Divers|2|Lieu|Multi seulement|Garder~over|Divers|3|Lieu||Garder~around|Divers|3|Lieu||Garder~through|Divers|3|Lieu||Garder~in front of|Divers|3|Lieu|Multi seulement|Garder~all|Divers|2|Degré||Garder~some|Divers|2|Degré||Garder~many|Divers|3|Degré||Garder~more|Divers|2|Degré||Garder~again|Divers|2|Degré||Garder~yes|Divers|1|Dialogue|Multi seulement|Garder~no|Divers|1|Dialogue|Multi seulement|Garder~please|Divers|1|Dialogue|Multi seulement|Garder~stop|Verbe|2|Mouvement||Garder~turn|Verbe|2|Mouvement||Garder~move|Verbe|2|Mouvement||Garder~bring|Verbe|2|Essentiels||Garder~keep|Verbe|2|Essentiels||Garder~speak|Verbe|2|Communication||Garder~one|Divers|2|Chiffres||Garder~two|Divers|2|Chiffres||Garder~three|Divers|2|Chiffres||Garder~four|Divers|2|Chiffres||Garder~five|Divers|2|Chiffres||Garder~six|Divers|2|Chiffres||Garder~seven|Divers|2|Chiffres||Garder~eight|Divers|2|Chiffres||Garder~nine|Divers|2|Chiffres||Garder~ten|Divers|2|Chiffres||Garder~thirteen|Divers|3|Chiffres||Garder~fifteen|Divers|3|Chiffres||Garder~thirty-three|Divers|3|Chiffres||Garder~thirty-five|Divers|3|Chiffres||Garder~fifty-three|Divers|3|Chiffres||Garder~fifty-five|Divers|3|Chiffres||Garder~one hundred|Divers|3|Chiffres||Garder~one thousand|Divers|3|Chiffres||Garder";
+const WORDS_RAW = "he|Pronom|1|Pronoms||Garder~I|Pronom|1|Pronoms||Garder~it|Pronom|1|Pronoms||Garder~she|Pronom|1|Pronoms||Garder~they|Pronom|1|Pronoms||Garder~we|Pronom|1|Pronoms||Garder~you|Pronom|1|Pronoms||Garder~that|Pronom|2|Pronoms||Garder~this|Pronom|2|Pronoms||Garder~her|Pronom|2|Pronoms||Garder~him|Pronom|2|Pronoms||Garder~his|Pronom|2|Pronoms||Garder~our|Pronom|2|Pronoms||Garder~their|Pronom|2|Pronoms||Garder~them|Pronom|2|Pronoms||Garder~us|Pronom|2|Pronoms||Garder~what|Divers|2|Dialogue||Garder~who|Divers|2|Dialogue||Garder~my|Pronom|2|Pronoms||Garder~your|Pronom|2|Pronoms||Garder~like|Verbe|1|Esprit||Garder~love|Verbe|1|Esprit||Garder~want|Verbe|1|Esprit||Garder~play|Verbe|1|Loisirs||Garder~come|Verbe|1|Mouvement||Garder~jump|Verbe|1|Mouvement||Garder~run|Verbe|1|Mouvement||Garder~see|Verbe|1|Sens||Garder~be|Verbe|1|Essentiels||Garder~do|Verbe|1|Essentiels||Garder~go|Verbe|1|Essentiels||Garder~have|Verbe|1|Essentiels||Garder~make|Verbe|1|Essentiels||Garder~take|Verbe|1|Essentiels||Garder~eat|Verbe|1|Quotidien||Garder~close|Verbe|2|Quotidien||Garder~open|Verbe|2|Quotidien||Garder~ask|Verbe|2|Communication||Garder~call|Verbe|3|Communication||Garder~cry|Verbe|3|Communication||Garder~help|Verbe|1|Communication||Garder~laugh|Verbe|3|Communication||Garder~talk|Verbe|3|Communication||Garder~build|Verbe|3|Loisirs||Garder~cut|Verbe|3|Loisirs||Garder~paint|Verbe|3|Loisirs||Garder~need|Verbe|2|Esprit||Garder~dance|Verbe|2|Loisirs||Garder~read|Verbe|2|Loisirs||Garder~sing|Verbe|2|Loisirs||Garder~write|Verbe|2|Loisirs||Garder~catch|Verbe|3|Mouvement||Garder~climb|Verbe|3|Mouvement||Garder~fly|Verbe|3|Mouvement||Garder~hide|Verbe|3|Mouvement||Garder~leave|Verbe|2|Mouvement||Garder~pull|Verbe|2|Mouvement||Garder~push|Verbe|2|Mouvement||Garder~sit|Verbe|3|Mouvement||Garder~stand|Verbe|3|Mouvement||Garder~swim|Verbe|2|Mouvement||Garder~throw|Verbe|3|Mouvement||Garder~walk|Verbe|3|Mouvement||Garder~choose|Verbe|2|Esprit||Garder~forget|Verbe|3|Esprit||Garder~remember|Verbe|3|Esprit||Garder~feel|Verbe|2|Sens||Garder~find|Verbe|2|Esprit||Garder~hear|Verbe|2|Sens||Garder~know|Verbe|2|Esprit||Garder~listen|Verbe|2|Sens||Garder~look|Verbe|2|Sens||Garder~smell|Verbe|3|Sens||Garder~think|Verbe|2|Esprit||Garder~watch|Verbe|3|Sens||Garder~share|Verbe|3|Communication||Garder~get|Verbe|2|Essentiels||Garder~give|Verbe|2|Essentiels||Garder~put|Verbe|2|Essentiels||Garder~say|Verbe|2|Essentiels||Garder~tell|Verbe|2|Essentiels||Garder~buy|Verbe|3|Quotidien||Garder~cook|Verbe|3|Quotidien||Garder~drink|Verbe|2|Quotidien||Garder~live|Verbe|2|Quotidien||Garder~sleep|Verbe|2|Quotidien||Garder~start|Verbe|2|Quotidien||Garder~try|Verbe|2|Quotidien||Garder~use|Verbe|2|Quotidien||Garder~wait|Verbe|2|Quotidien||Garder~wash|Verbe|2|Quotidien||Garder~work|Verbe|2|Quotidien||Garder~learn|Verbe|2|École||Garder~teach|Verbe|3|École||Garder~hug|Verbe|3|Esprit||Garder~smile|Verbe|3|Esprit||Garder~show|Verbe|3|Communication||Garder~become|Verbe|3|Esprit||Garder~draw|Verbe|3|Loisirs||Garder~win|Verbe|2|Loisirs||Garder~fall|Verbe|3|Mouvement||Garder~ride|Verbe|3|Mouvement||Garder~wear|Verbe|3|Quotidien||Garder~cat|Nom commun|1|Animaux||Garder~dog|Nom commun|1|Animaux||Garder~boy|Nom commun|1|Personnes||Garder~dad|Nom commun|1|Personnes||Garder~family|Nom commun|1|Personnes||Garder~friend|Nom commun|1|Personnes||Garder~girl|Nom commun|1|Personnes||Garder~mom|Nom commun|1|Personnes||Garder~ball|Nom commun|1|Maison||Garder~book|Nom commun|1|Maison||Garder~car|Nom commun|1|Transports||Garder~house|Nom commun|1|Maison||Garder~sun|Nom commun|1|Nature||Garder~tree|Nom commun|1|Nature||Garder~apple|Nom commun|1|Nourriture||Garder~food|Nom commun|1|Nourriture||Garder~water|Nom commun|1|Nourriture||Garder~school|Nom commun|1|École||Garder~teacher|Nom commun|1|École||Garder~arm|Nom commun|2|Corps||Garder~eye|Nom commun|2|Corps||Garder~foot|Nom commun|2|Corps||Garder~hair|Nom commun|2|Corps||Garder~hand|Nom commun|2|Corps||Garder~head|Nom commun|2|Corps||Garder~leg|Nom commun|2|Corps||Garder~mouth|Nom commun|2|Corps||Garder~nose|Nom commun|2|Corps||Garder~baby|Nom commun|2|Personnes||Garder~brother|Nom commun|2|Personnes||Garder~man|Nom commun|2|Personnes||Garder~people|Nom commun|2|Personnes||Garder~sister|Nom commun|2|Personnes||Garder~woman|Nom commun|2|Personnes||Garder~Friday|Nom commun|2|Calendrier||Garder~Monday|Nom commun|2|Calendrier||Garder~Saturday|Nom commun|2|Calendrier||Garder~Sunday|Nom commun|2|Calendrier||Garder~Thursday|Nom commun|2|Calendrier||Garder~Tuesday|Nom commun|2|Calendrier||Garder~Wednesday|Nom commun|2|Calendrier||Garder~bag|Nom commun|2|Maison||Garder~bed|Nom commun|2|Maison||Garder~box|Nom commun|2|Maison||Garder~chair|Nom commun|2|Maison||Garder~door|Nom commun|2|Maison||Garder~key|Nom commun|3|Maison||Garder~table|Nom commun|2|Maison||Garder~toy|Nom commun|2|Maison||Garder~window|Nom commun|3|Maison||Garder~afternoon|Nom commun|2|Calendrier||Garder~day|Nom commun|2|Calendrier||Garder~evening|Nom commun|2|Calendrier||Garder~morning|Nom commun|2|Calendrier||Garder~night|Nom commun|2|Calendrier||Garder~cloud|Nom commun|2|Météo||Garder~rain|Nom commun|2|Météo||Garder~snow|Nom commun|2|Météo||Garder~wind|Nom commun|2|Météo||Garder~beach|Nom commun|3|Nature||Garder~flower|Nom commun|3|Nature||Garder~moon|Nom commun|3|Nature||Garder~mountain|Nom commun|3|Nature||Garder~river|Nom commun|3|Nature||Garder~sea|Nom commun|3|Nature||Garder~sky|Nom commun|3|Nature||Garder~star|Nom commun|3|Nature||Garder~banana|Nom commun|2|Nourriture||Garder~map|Nom commun|3|Maison||Garder~money|Nom commun|3|Maison||Garder~bread|Nom commun|3|Nourriture||Garder~butter|Nom commun|3|Nourriture||Garder~cake|Nom commun|2|Nourriture||Garder~candy|Nom commun|2|Nourriture||Garder~cereals|Nom commun|2|Nourriture||Garder~cheese|Nom commun|2|Nourriture||Garder~chocolate|Nom commun|2|Nourriture||Garder~coffee|Nom commun|2|Nourriture||Garder~ice cream|Nom commun|2|Nourriture||Garder~jam|Nom commun|2|Nourriture||Garder~meat|Nom commun|2|Nourriture||Garder~milk|Nom commun|2|Nourriture||Garder~pancakes|Nom commun|2|Nourriture||Garder~salt|Nom commun|2|Nourriture||Garder~sugar|Nom commun|2|Nourriture||Garder~tea|Nom commun|2|Nourriture||Garder~breakfast|Nom commun|2|Nourriture||Garder~dinner|Nom commun|2|Nourriture||Garder~lunch|Nom commun|2|Nourriture||Garder~snack|Nom commun|2|Nourriture||Garder~autumn|Nom commun|2|Calendrier||Garder~spring|Nom commun|2|Calendrier||Garder~summer|Nom commun|2|Calendrier||Garder~winter|Nom commun|2|Calendrier||Garder~camera|Nom commun|3|Maison||Garder~computer|Nom commun|3|Maison||Garder~screen|Nom commun|3|Maison||Garder~telephone|Nom commun|2|Maison||Garder~television|Nom commun|3|Maison||Garder~video game|Nom commun|3|Maison||Garder~month|Nom commun|3|Calendrier||Garder~time|Nom commun|3|Calendrier||Garder~week|Nom commun|3|Calendrier||Garder~year|Nom commun|3|Calendrier||Garder~airplane|Nom commun|2|Transports||Garder~bike|Nom commun|2|Transports||Garder~boat|Nom commun|2|Transports||Garder~bus|Nom commun|2|Transports||Garder~motorbike|Nom commun|2|Transports||Garder~scooter|Nom commun|2|Transports||Garder~train|Nom commun|2|Transports||Garder~truck|Nom commun|2|Transports||Garder~bridge|Nom commun|3|Ville||Garder~city|Nom commun|2|Ville||Garder~park|Nom commun|2|Ville||Garder~road|Nom commun|2|Ville||Garder~shop|Nom commun|2|Ville||Garder~sign|Nom commun|3|Ville||Garder~street|Nom commun|2|Ville||Garder~subway|Nom commun|2|Ville||Garder~traffic light|Nom commun|3|Ville||Garder~passport|Nom commun|2|Transports||Garder~suitcase|Nom commun|2|Transports||Garder~coat|Nom commun|2|Vêtements||Garder~dress|Nom commun|2|Vêtements||Garder~glasses|Nom commun|2|Vêtements||Garder~pants|Nom commun|2|Vêtements||Garder~pullover|Nom commun|2|Vêtements||Garder~scarf|Nom commun|3|Vêtements||Garder~shirt|Nom commun|2|Vêtements||Garder~shoes|Nom commun|2|Vêtements||Garder~skirt|Nom commun|3|Vêtements||Garder~socks|Nom commun|2|Vêtements||Garder~swimsuit|Nom commun|3|Vêtements||Garder~umbrella|Nom commun|2|Vêtements||Garder~blackboard|Nom commun|2|École||Garder~coloring pencils|Nom commun|2|École||Garder~desk|Nom commun|2|École||Garder~eraser|Nom commun|2|École||Garder~lesson|Nom commun|2|École||Garder~notebook|Nom commun|2|École||Garder~pen|Nom commun|2|École||Garder~pencil|Nom commun|2|École||Garder~ruler|Nom commun|2|École||Garder~school bag|Nom commun|2|École||Garder~student|Nom commun|2|École||Garder~whiteboard|Nom commun|2|École||Garder~bottle|Nom commun|3|Cuisine||Garder~bowl|Nom commun|3|Cuisine||Garder~cup|Nom commun|3|Cuisine||Garder~dish|Nom commun|3|Cuisine||Garder~dishwasher|Nom commun|3|Cuisine||Garder~fork|Nom commun|2|Cuisine||Garder~fridge|Nom commun|3|Cuisine||Garder~glass|Nom commun|2|Cuisine||Garder~kitchen|Nom commun|2|Cuisine||Garder~knife|Nom commun|2|Cuisine||Garder~microwave|Nom commun|3|Cuisine||Garder~napkin|Nom commun|3|Cuisine||Garder~pan|Nom commun|3|Cuisine||Garder~plate|Nom commun|2|Cuisine||Garder~pot|Nom commun|3|Cuisine||Garder~spoon|Nom commun|2|Cuisine||Garder~April|Nom commun|2|Calendrier||Garder~August|Nom commun|2|Calendrier||Garder~December|Nom commun|2|Calendrier||Garder~February|Nom commun|2|Calendrier||Garder~January|Nom commun|2|Calendrier||Garder~July|Nom commun|2|Calendrier||Garder~June|Nom commun|2|Calendrier||Garder~March|Nom commun|2|Calendrier||Garder~May|Nom commun|2|Calendrier||Garder~November|Nom commun|2|Calendrier||Garder~October|Nom commun|2|Calendrier||Garder~September|Nom commun|2|Calendrier||Garder~bathrobe|Nom commun|3|Salle de bain||Garder~bathroom|Nom commun|2|Salle de bain||Garder~bathtub|Nom commun|3|Salle de bain||Garder~comb|Nom commun|3|Salle de bain||Garder~hairbrush|Nom commun|3|Salle de bain||Garder~make-up|Nom commun|3|Salle de bain||Garder~mirror|Nom commun|3|Salle de bain||Garder~shampoo|Nom commun|3|Salle de bain||Garder~shower|Nom commun|2|Salle de bain||Garder~shower gel|Nom commun|3|Salle de bain||Garder~soap|Nom commun|3|Salle de bain||Garder~toothbrush|Nom commun|2|Salle de bain||Garder~toothpaste|Nom commun|2|Salle de bain||Garder~towel|Nom commun|3|Salle de bain||Garder~black|Adjectif|1|Couleurs||Garder~blue|Adjectif|1|Couleurs||Garder~green|Adjectif|1|Couleurs||Garder~red|Adjectif|1|Couleurs||Garder~white|Adjectif|1|Couleurs||Garder~yellow|Adjectif|1|Couleurs||Garder~fast|Adjectif|1|Vitesse||Garder~new|Adjectif|1|Âge||Garder~old|Adjectif|1|Âge||Garder~slow|Adjectif|1|Vitesse||Garder~bad|Adjectif|1|Qualités||Garder~good|Adjectif|1|Qualités||Garder~big|Adjectif|1|Taille||Garder~small|Adjectif|1|Taille||Garder~cold|Adjectif|1|Sensations||Garder~hot|Adjectif|1|Sensations||Garder~happy|Adjectif|1|Émotions||Garder~sad|Adjectif|1|Émotions||Garder~cloudy|Adjectif|2|Météo||Garder~rainy|Adjectif|2|Météo||Garder~sunny|Adjectif|2|Météo||Garder~windy|Adjectif|2|Météo||Garder~closed|Adjectif|2|État||Garder~easy|Adjectif|2|État||Garder~open|Adjectif|2|État||Garder~first|Adjectif|2|Ordre||Garder~second|Adjectif|2|Ordre||Garder~third|Adjectif|2|Ordre||Garder~beautiful|Adjectif|2|Qualités||Garder~clean|Adjectif|2|Qualités||Garder~dark|Adjectif|2|Qualités||Garder~dirty|Adjectif|2|Qualités||Garder~kind|Adjectif|2|Qualités||Garder~loud|Adjectif|2|Qualités||Garder~nice|Adjectif|2|Qualités||Garder~poor|Adjectif|2|Qualités||Garder~quiet|Adjectif|2|Qualités||Garder~rich|Adjectif|2|Qualités||Garder~strong|Adjectif|2|Qualités||Garder~young|Adjectif|2|Âge||Garder~empty|Adjectif|2|Taille||Garder~full|Adjectif|2|Taille||Garder~heavy|Adjectif|2|Taille||Garder~light|Adjectif|2|Taille||Garder~long|Adjectif|2|Taille||Garder~short|Adjectif|2|Taille||Garder~tall|Adjectif|2|Taille||Garder~dry|Adjectif|2|Sensations||Garder~sweet|Adjectif|2|Sensations||Garder~wet|Adjectif|2|Sensations||Garder~angry|Adjectif|2|Émotions||Garder~funny|Adjectif|2|Émotions||Garder~hungry|Adjectif|2|Émotions||Garder~scared|Adjectif|2|Émotions||Garder~tired|Adjectif|2|Émotions||Garder~difficult|Adjectif|3|État||Garder~far|Adjectif|3|État||Garder~near|Adjectif|3|État||Garder~seated|Adjectif|3|État||Garder~standing|Adjectif|3|État||Garder~naughty|Adjectif|3|Qualités||Garder~spicy|Adjectif|3|Sensations||Garder~thirsty|Adjectif|3|Émotions||Garder~always|Divers|3|Degré|Multi avec un verbe seulement|Garder~never|Divers|3|Degré|Multi avec un verbe seulement|Garder~often|Divers|3|Degré|Multi avec un verbe seulement|Garder~too|Divers|3|Degré|Multi avec un verbe ou un adjectif|Garder~very|Divers|2|Degré|Multi avec un adjectif seulement|Garder~and|Divers|1|Liaison|Multi seulement|Garder~because|Divers|2|Liaison|Multi seulement|Garder~but|Divers|2|Liaison|Multi seulement|Garder~with|Divers|2|Liaison|Multi seulement|Garder~without|Divers|2|Liaison|Multi seulement|Garder~here|Divers|2|Lieu|Multi seulement|Garder~there|Divers|2|Lieu|Multi seulement|Garder~not|Divers|2|Liaison|Multi avec un verbe ou un adjectif|Garder~above|Divers|2|Lieu|Multi seulement|Garder~behind|Divers|2|Lieu|Multi seulement|Garder~between|Divers|2|Lieu|Multi seulement|Garder~in|Divers|1|Lieu|Multi seulement|Garder~inside|Divers|2|Lieu|Multi seulement|Garder~next to|Divers|2|Lieu|Multi seulement|Garder~on|Divers|1|Lieu|Multi seulement|Garder~outside|Divers|2|Lieu|Multi seulement|Garder~under|Divers|2|Lieu|Multi seulement|Garder~now|Divers|2|Calendrier|Multi seulement|Garder~where|Divers|2|Dialogue||Garder~when|Divers|2|Dialogue||Garder~why|Divers|2|Dialogue||Garder~how|Divers|2|Dialogue||Garder~which|Divers|3|Dialogue||Garder~or|Divers|3|Liaison|Multi seulement|Garder~so|Divers|3|Liaison|Multi seulement|Garder~if|Divers|3|Liaison|Multi seulement|Garder~then|Divers|3|Liaison|Multi seulement|Garder~for|Divers|3|Liaison|Multi seulement|Garder~from|Divers|3|Liaison|Multi seulement|Garder~at|Divers|3|Liaison|Multi seulement|Garder~together|Divers|3|Liaison||Garder~also|Divers|3|Liaison||Garder~maybe|Divers|3|Liaison|Multi avec un verbe seulement|Garder~up|Divers|2|Lieu|Multi seulement|Garder~down|Divers|2|Lieu|Multi seulement|Garder~over|Divers|3|Lieu||Garder~around|Divers|3|Lieu||Garder~through|Divers|3|Lieu||Garder~in front of|Divers|3|Lieu|Multi seulement|Garder~all|Divers|2|Degré||Garder~some|Divers|2|Degré||Garder~many|Divers|3|Degré||Garder~more|Divers|2|Degré||Garder~again|Divers|2|Degré||Garder~yes|Divers|1|Dialogue|Multi seulement|Garder~no|Divers|1|Dialogue|Multi seulement|Garder~please|Divers|1|Dialogue|Multi seulement|Garder~stop|Verbe|2|Mouvement||Garder~turn|Verbe|2|Mouvement||Garder~move|Verbe|2|Mouvement||Garder~bring|Verbe|2|Essentiels||Garder~keep|Verbe|2|Essentiels||Garder~speak|Verbe|2|Communication||Garder~one|Divers|2|Chiffres||Garder~two|Divers|2|Chiffres||Garder~three|Divers|2|Chiffres||Garder~four|Divers|2|Chiffres||Garder~five|Divers|2|Chiffres||Garder~six|Divers|2|Chiffres||Garder~seven|Divers|2|Chiffres||Garder~eight|Divers|2|Chiffres||Garder~nine|Divers|2|Chiffres||Garder~ten|Divers|2|Chiffres||Garder~thirteen|Divers|3|Chiffres||Garder~fifteen|Divers|3|Chiffres||Garder~thirty-three|Divers|3|Chiffres||Garder~thirty-five|Divers|3|Chiffres||Garder~fifty-three|Divers|3|Chiffres||Garder~fifty-five|Divers|3|Chiffres||Garder~one hundred|Divers|3|Chiffres||Garder~one thousand|Divers|3|Chiffres||Garder~against|Divers|3|Lieu|Multi seulement|Garder";
 const CAT_OF = { 'Pronom':'pronoms', 'Verbe':'verbes', 'Nom commun':'noms', 'Nom':'noms', 'Adjectif':'adjectifs', 'Divers':'divers' };
 const MODE_OF = { 'Multi seulement':'multi', 'Multi avec un verbe seulement':'verb', 'Multi avec un adjectif seulement':'adj', 'Multi avec un verbe ou un adjectif':'verbadj' };
 const DEFAULTS = { pronoms:[], verbes:[], noms:[], adjectifs:[], divers:[] };
@@ -500,16 +571,19 @@ const THEMES = {
     adjectifs: ['gentle','brave','wild','shiny','muddy','calm','nervous','brown'],
     verbes: ['trot','gallop','canter','groom','feed','pat','mount','lead'],
     noms: ['horse','pony','saddle','reins','helmet','boots','stable','hay','carrot','mane','tail','hoof','field','fence','rider','brush']
+  },
+  foot: {
+    label: 'Foot',
+    raw: 'kick|Verbe|2|Geste||Garder~score|Verbe|1|Geste||Garder~shoot|Verbe|2|Geste||Garder~cheer|Verbe|3|Geste||Garder~dribble|Verbe|2|Geste||Garder~lose|Verbe|1|Jeu||Garder~pass|Verbe|1|Geste||Garder~save|Verbe|2|Geste||Garder~tackle|Verbe|2|Geste||Garder~celebrate|Verbe|3|Geste||Garder~jump|Verbe|3|Geste||Garder~play|Verbe|1|Geste||Garder~run|Verbe|1|Geste||Garder~train|Verbe|3|Geste||Garder~win|Verbe|1|Geste||Garder~football|Nom|1|Équipement||Garder~goal|Nom|1|Équipement||Garder~goalkeeper|Nom|1|Poste||Garder~match|Nom|1|Jeu||Garder~pitch|Nom|1|Lieu||Garder~player|Nom|1|Acteur||Garder~team|Nom|1|Acteur||Garder~boots|Nom|2|Équipement||Garder~captain|Nom|2|Acteur||Garder~coach|Nom|1|Acteur||Garder~corner|Nom|2|Jeu||Garder~fan|Nom|2|Acteur||Garder~medal|Nom|2|Équipement||Garder~net|Nom|2|Équipement||Garder~penalty|Nom|2|Jeu||Garder~referee|Nom|2|Acteur||Garder~shirt|Nom|2|Équipement||Garder~stadium|Nom|2|Lieu||Garder~trophy|Nom|2|Équipement||Garder~whistle|Nom|3|Arbitrage||Garder~flag|Nom|3|Arbitrage||Garder~goal kick|Nom|3|Jeu||Garder~half-time|Nom|2|Jeu||Garder~jersey|Nom|3|Équipement||Garder~red card|Nom|1|Arbitrage||Garder~supporter|Nom|3|Acteur||Garder~training|Nom|2|Jeu||Garder~yellow card|Nom|1|Arbitrage||Garder~lucky|Adjectif|2|Émotions||Garder~proud|Adjectif|3|Émotions||Garder~disappointed|Adjectif|3|Émotions||Garder~fast|Adjectif|1|Qualité||Garder~happy|Adjectif|2|Émotions||Garder~strong|Adjectif|3|Qualité||Garder~tired|Adjectif|3|Émotions||Garder~against|Divers|2|Position|Multi seulement|Garder~behind|Divers|3|Position|Multi seulement|Garder~between|Divers|2|Position|Multi seulement|Garder~in front of|Divers|3|Position|Multi seulement|Garder~defender|Nom|2|Poste||Garder~midfielder|Nom|2|Poste||Garder~striker|Nom|2|Poste||Garder~forward|Nom|2|Poste||Garder~winger|Nom|3|Poste||Garder~full-back|Nom|3|Poste||Garder~centre-back|Nom|2|Poste||Garder~free kick|Nom|2|Jeu||Garder~starter|Nom|3|Acteur||Garder~substitute|Nom|3|Acteur||Garder~concede|Verbe|3|Jeu||Garder~draw|Verbe|2|Jeu||Garder~creative|Adjectif|3|Jeu||Garder~offensive|Adjectif|3|Jeu||Garder~defensive|Adjectif|3|Jeu||Garder~foul|Nom|2|Jeu||Garder~offside|Nom|3|Jeu||Garder~kick-off|Nom|2|Jeu||Garder~throw-in|Nom|3|Jeu||Garder~header|Nom|3|Jeu||Garder~final|Nom|2|Jeu||Garder~league|Nom|2|Jeu||Garder~defend|Verbe|2|Jeu||Garder~attack|Verbe|2|Jeu||Garder~miss|Verbe|3|Jeu||Garder'
   }
 };
 
 const urlThemes = (new URLSearchParams(window.location.search).get('theme') || '')
   .split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
-const activeThemes = urlThemes.filter((t,i)=> THEMES[t] && urlThemes.indexOf(t) === i);
 
 // A theme can be written either as plain arrays (level 2, family = theme label) or with a
 // raw string  'word|nature|level|family|mode|decision' joined by '~'  (same format as WORDS_RAW).
-// Inside a theme, the theme's own level and family win over the general ones; the mode stays general.
+// Inside a theme, the theme's own level, family and mode win over the general ones.
 const THEME_META = {};
 Object.keys(THEMES).forEach(t=>{
   const th = THEMES[t];
@@ -517,7 +591,7 @@ Object.keys(THEMES).forEach(t=>{
   if(!th.raw) return;
   th.raw.split('~').forEach(r=>{
     const f = r.split('|');
-    if(!f[0] || f[5] === 'Retirer') return;
+    if(!f[0] || f[0] === '(aucun)' || f[5] === 'Retirer') return;
     const c = CAT_OF[f[1]];
     if(!c) return;
     if(!th[c].some(w=>w.toLowerCase()===f[0].toLowerCase())) th[c].push(f[0]);
@@ -528,7 +602,42 @@ Object.keys(THEMES).forEach(t=>{
 const STORAGE_KEY = 'word-bank-v1';
 
 let bank = null;
-let activeCats = new Set(CATS.map(c=>c.key));
+// ---- settings (remembered on the device: the last settings become the default)
+const SETTINGS_KEY = 'bob-settings-v1';
+const SOURCES = [{ key:'general', label:'Général' }, ...Object.keys(THEMES).map(k=>({ key:k, label:THEMES[k].label }))];
+function defaultSettings(){ return { sources:['general'], cats:CATS.map(c=>c.key), levels:[1,2,3], count:1 }; }
+let settings = defaultSettings();
+function loadSettings(){
+  try{
+    const raw = JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null');
+    if(raw){
+      const okS = (raw.sources||[]).filter(k=> SOURCES.some(x=>x.key===k));
+      const okC = (raw.cats||[]).filter(k=> CATS.some(c=>c.key===k));
+      const okL = (raw.levels||[]).filter(l=> [1,2,3].includes(l));
+      settings = {
+        sources: okS.length ? okS : ['general'],
+        cats: okC.length ? okC : CATS.map(c=>c.key),
+        levels: okL.length ? okL : [1,2,3],
+        count: [1,2,3].includes(raw.count) ? raw.count : 1
+      };
+    }
+  }catch(e){}
+  // a link such as ?theme=foot sets the sources once; afterwards the remembered settings rule
+  try{
+    const wanted = urlThemes.filter((t,i)=> (t==='general' || THEMES[t]) && urlThemes.indexOf(t)===i);
+    const applied = localStorage.getItem('bob-url-applied') || '';
+    if(wanted.length && wanted.join(',') !== applied){
+      settings.sources = wanted;
+      localStorage.setItem('bob-url-applied', wanted.join(','));
+      saveSettings();
+    }
+  }catch(e){}
+}
+function saveSettings(){
+  try{ localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); }catch(e){}
+}
+function activeThemeKeys(){ return settings.sources.filter(k=> k!=='general' && THEMES[k]); }
+let activeCats = new Set(settings.cats);
 let drawCount = 1;
 let lastDraw = [];
 const drawnWords = new Set(); // words already drawn this session (memory only: a reload resets it)
@@ -597,56 +706,62 @@ function renderChips(){
       } else {
         activeCats.add(c.key);
       }
+      settings.cats = [...activeCats];
+      saveSettings();
       renderChips();
+      refreshHome();
     });
     chipsEl.appendChild(btn);
   });
 }
 
+let countBound = false;
 function renderCountBtns(){
   document.querySelectorAll('.count-btn').forEach(btn=>{
     btn.dataset.active = (parseInt(btn.dataset.n) === drawCount);
+    if(countBound) return;
     btn.addEventListener('click', ()=>{
       drawCount = parseInt(btn.dataset.n);
+      settings.count = drawCount;
+      saveSettings();
       renderCountBtns();
     });
   });
+  countBound = true;
 }
 
 function getMeta(cat, word){
   const key = word.toLowerCase();
   const gen = META[cat+'|'+key];
   let level = gen ? gen.l : 2, fam = gen ? gen.f : '', mode = gen ? gen.m : '';
-  // inside an active theme, the theme's level and family override the general ones
-  for(const t of activeThemes){
+  // inside an active theme, the theme's level, family and mode override the general ones
+  for(const t of activeThemeKeys()){
     const tm = THEME_META[t+'|'+cat+'|'+key];
-    if(tm){ level = tm.l; fam = tm.f; if(!gen) mode = tm.m; break; }
+    if(tm){ level = tm.l; fam = tm.f; mode = tm.m || mode; break; }
     if(!gen && (THEMES[t][cat]||[]).some(w=>w.toLowerCase()===key)){ fam = THEMES[t].label; break; }
   }
   return { l:level, f:fam, m:mode };
 }
 
 function poolFromActive(){
-  let pool = [];
-  activeCats.forEach(catKey=>{
-    const seen = new Set();
-    (bank[catKey]||[]).forEach(w=>{
-      seen.add(w.toLowerCase());
-      const m = getMeta(catKey, w);
-      pool.push({ word:w, cat:catKey, l:m.l, f:m.f, m:m.m });
-    });
-    // theme words (from the page address) are added on top of the general words
-    activeThemes.forEach(t=>{
-      (THEMES[t][catKey]||[]).forEach(w=>{
-        if(!seen.has(w.toLowerCase())){
-          seen.add(w.toLowerCase());
-          const m = getMeta(catKey, w);
-          pool.push({ word:w, cat:catKey, l:m.l, f:m.f, m:m.m });
-        }
-      });
-    });
+  const pool = [];
+  const seen = new Set();
+  const withGeneral = settings.sources.includes('general');
+  const themes = activeThemeKeys();
+  CATS.forEach(c=>{
+    if(!activeCats.has(c.key)) return;
+    const add = w=>{
+      const k = c.key+'|'+w.toLowerCase();
+      if(seen.has(k)) return;
+      seen.add(k);
+      const m = getMeta(c.key, w);
+      pool.push({ word:w, cat:c.key, l:m.l, f:m.f, m:m.m });
+    };
+    themes.forEach(t=> (THEMES[t][c.key]||[]).forEach(add));
+    // pronouns always come from Général, even in a theme-only session
+    if(withGeneral || c.key === 'pronoms') (bank[c.key]||[]).forEach(add);
   });
-  return pool;
+  return pool.filter(p=> settings.levels.includes(p.l));
 }
 
 const LEVEL_WEIGHT = { 1:4, 2:2, 3:1 };
@@ -718,7 +833,7 @@ function draw(){
   let pool = poolFromActive();
   if(pool.length === 0){
     revealEl.className = 'reveal empty';
-    revealEl.textContent = 'Ajoute des mots dans "Gérer les mots" pour commencer.';
+    revealEl.textContent = 'Aucun mot avec ces réglages : ouvre ⚙ Réglages.';
     return;
   }
 
@@ -932,8 +1047,65 @@ document.getElementById('manageToggle').addEventListener('click', ()=>{
   document.getElementById('chevron').classList.toggle('open', open);
 });
 
+function summaryLine(){
+  const names = settings.sources.map(k=> (SOURCES.find(x=>x.key===k)||{}).label).filter(Boolean);
+  const lv = settings.levels.length===3 ? '' : ' · niveau' + (settings.levels.length>1?'x ':' ') + settings.levels.slice().sort().join('-');
+  return names.join(' + ') + lv;
+}
+function refreshHome(){
+  document.getElementById('themeLine').textContent = summaryLine();
+  const n = poolFromActive().length;
+  drawSub.textContent = `${n} mot${n>1?'s':''} dans le saladier`;
+  const note = document.getElementById('poolNote');
+  if(note) note.textContent = `${n} mot${n>1?'s':''} avec ces réglages`;
+}
+function renderSettingsBoxes(){
+  const mk = (host, items, isOn, toggle)=>{
+    host.innerHTML = '';
+    items.forEach(it=>{
+      const lab = document.createElement('label');
+      lab.className = 'check';
+      const on = isOn(it.key);
+      lab.dataset.on = on;
+      const cb = document.createElement('input');
+      cb.type = 'checkbox'; cb.checked = on;
+      cb.addEventListener('change', ()=>{ toggle(it.key, cb.checked); renderSettingsBoxes(); refreshHome(); });
+      lab.appendChild(cb);
+      lab.appendChild(document.createTextNode(it.label));
+      host.appendChild(lab);
+    });
+  };
+  mk(document.getElementById('sourceBoxes'), SOURCES, k=>settings.sources.includes(k), (k,on)=>{
+    const set = new Set(settings.sources);
+    if(on) set.add(k); else if(set.size>1) set.delete(k);
+    settings.sources = SOURCES.map(x=>x.key).filter(x=>set.has(x));
+    saveSettings(); clearDraw();
+  });
+  mk(document.getElementById('levelBoxes'), [1,2,3].map(n=>({key:n,label:'Niveau '+n})), k=>settings.levels.includes(k), (k,on)=>{
+    const set = new Set(settings.levels);
+    if(on) set.add(k); else if(set.size>1) set.delete(k);
+    settings.levels = [1,2,3].filter(x=>set.has(x));
+    saveSettings(); clearDraw();
+  });
+}
+function openSettings(){ const el=document.getElementById('settings'); el.classList.add('open'); el.setAttribute('aria-hidden','false'); el.scrollTop=0; renderSettingsBoxes(); renderChips(); refreshHome(); }
+function closeSettings(){ const el=document.getElementById('settings'); el.classList.remove('open'); el.setAttribute('aria-hidden','true'); refreshHome(); }
+document.getElementById('gearBtn').addEventListener('click', openSettings);
+document.getElementById('doneBtn').addEventListener('click', closeSettings);
+document.getElementById('resetAll').addEventListener('click', ()=>{
+  settings = defaultSettings();
+  activeCats = new Set(settings.cats);
+  drawCount = 1;
+  saveSettings(); clearDraw();
+  renderSettingsBoxes(); renderChips(); renderCountBtns(); refreshHome();
+  setStatus('Réglages réinitialisés');
+});
+
 async function init(){
   revealEl.textContent = 'Chargement…';
+  loadSettings();
+  activeCats = new Set(settings.cats);
+  drawCount = settings.count;
   await loadBank();
   renderChips();
   renderCountBtns();
@@ -941,9 +1113,7 @@ async function init(){
   renderManage();
   revealEl.className = 'reveal empty';
   revealEl.textContent = 'Tape le saladier pour piocher';
-  document.getElementById('themeLine').textContent =
-    ['Général', ...activeThemes.map(t=>THEMES[t].label)].join(' + ');
-  drawSub.textContent = `${poolFromActive().length} mots dans le saladier`;
+  refreshHome();
 }
 
 init();
